@@ -12983,4 +12983,56 @@ body.dark-theme .btn-focus-mode:hover {
     color: var(--primary);
 }
 
+/* Live Backend Status Pill */
+.backend-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+.backend-status-pill.floating {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 90;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.backend-status-pill .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94a3b8;
+    display: inline-block;
+}
+
+.backend-status-pill.online {
+    border-color: rgba(16, 185, 129, 0.3);
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.backend-status-pill.online .status-dot {
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.backend-status-pill.offline {
+    border-color: rgba(245, 158, 11, 0.3);
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.backend-status-pill.offline .status-dot {
+    background: #f59e0b;
+}
+
 

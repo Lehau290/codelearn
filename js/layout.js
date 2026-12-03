@@ -51,6 +51,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. Active navigation
     setActiveNavigation();
 
+    // 5b. Hiển thị trạng thái kết nối Backend (Python + SQLite + g++)
+    renderBackendStatusBadge();
+
     if (!currentUser) {
         updateGuestHeader();
         return;
@@ -73,6 +76,51 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.href = "home.html";
     }
 });
+
+async function renderBackendStatusBadge() {
+    if (!window.CodeLearnApi || typeof CodeLearnApi.checkHealth !== "function") return;
+    const footerBottom = document.querySelector(".footer-bottom") || document.querySelector(".site-footer .container");
+    let pill = document.getElementById("backendStatusPill");
+    if (!pill) {
+        pill = document.createElement("div");
+        pill.id = "backendStatusPill";
+        pill.className = "backend-status-pill checking";
+        pill.innerHTML = `<span class="status-dot"></span><span>Đang kiểm tra Backend...</span>`;
+        if (footerBottom) {
+            footerBottom.appendChild(pill);
+        } else {
+            pill.classList.add("floating");
+            document.body.appendChild(pill);
+        }
+    }
+
+    try {
+        const isOnline = await CodeLearnApi.checkHealth();
+        if (isOnline) {
+            let compilerShort = "g++ 13.2.0";
+            try {
+                const res = await fetch(`${CodeLearnApi.API_BASE_URL}/health`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.compiler) {
+                        const m = data.compiler.match(/(\d+\.\d+\.\d+)/);
+                        compilerShort = m ? `g++ ${m[1]}` : "g++";
+                    }
+                }
+            } catch (_) {}
+            pill.className = `backend-status-pill online${footerBottom ? "" : " floating"}`;
+            pill.title = `API đang hoạt động tại: ${CodeLearnApi.API_BASE_URL}`;
+            pill.innerHTML = `<span class="status-dot"></span><span>Backend Online &bull; Python API &bull; SQLite &bull; ${compilerShort}</span>`;
+        } else {
+            pill.className = `backend-status-pill offline${footerBottom ? "" : " floating"}`;
+            pill.title = "Không kết nối được Backend, dữ liệu đang lưu cục bộ và tự đồng bộ khi có máy chủ.";
+            pill.innerHTML = `<span class="status-dot"></span><span>Offline Mode (LocalStorage)</span>`;
+        }
+    } catch (_) {
+        pill.className = `backend-status-pill offline${footerBottom ? "" : " floating"}`;
+        pill.innerHTML = `<span class="status-dot"></span><span>Offline Mode (LocalStorage)</span>`;
+    }
+}
 
 
 // ============================================================
