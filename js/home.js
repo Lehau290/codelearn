@@ -584,20 +584,17 @@ function initHeroLiveCodeTyping() {
     // Tokens định nghĩa cấu trúc cú pháp C++ chuẩn xác, tránh lỗi regex đè thuộc tính HTML
     const TOKENS = [
         { text: "#include ", cls: "c-keyword" },
-        { text: "<iostream>\n\n", cls: "c-string" },
+        { text: "<iostream>\n", cls: "c-string" },
+        { text: "using namespace ", cls: "c-keyword" },
+        { text: "std", cls: "c-type" },
+        { text: ";\n\n", cls: "" },
         { text: "int ", cls: "c-keyword" },
         { text: "main", cls: "c-func" },
         { text: "() {\n", cls: "" },
         { text: "    ", cls: "" },
-        { text: "std", cls: "c-type" },
-        { text: "::", cls: "" },
         { text: "cout", cls: "c-type" },
         { text: " << ", cls: "" },
-        { text: '"Xin chào C++ Developer!"', cls: "c-string" },
-        { text: " << ", cls: "" },
-        { text: "std", cls: "c-type" },
-        { text: "::", cls: "" },
-        { text: "endl", cls: "c-type" },
+        { text: '"Hello World"', cls: "c-string" },
         { text: ";\n", cls: "" },
         { text: "    ", cls: "" },
         { text: "return ", cls: "c-keyword" },
@@ -705,7 +702,7 @@ function initHeroLiveCodeTyping() {
 
                 statusElem.innerHTML = '<span style="color:#34d399">[Compilation]: Success • g++ 13.2 (0.012s)</span>';
                 if (successElem) {
-                    successElem.textContent = "[Output]: Xin chào C++ Developer!";
+                    successElem.textContent = "[Output]: Hello World";
                 }
 
                 // Tự động lặp lại mô phỏng sau 12 giây nếu người dùng không tương tác
