@@ -37,34 +37,31 @@
                     <div class="ai-mentor-brand">
                         <div class="ai-avatar-circle">AI</div>
                         <div>
-                            <div style="display: flex; align-items: center; gap: 6px;">
-                                <strong>CodeLearn AI</strong>
-                                <span style="font-size: 0.68rem; background: rgba(16, 185, 129, 0.15); color: #059669; padding: 1px 6px; border-radius: 999px; font-weight: 700;">ChatGPT Mode</span>
-                            </div>
-                            <span style="font-size: 0.75rem; color: var(--text-muted, #64748b);">Trợ giảng C++ thông minh 24/7</span>
+                            <strong>Trợ lý AI C++</strong>
+                            <span>Hỗ trợ học &amp; sửa code C++</span>
                         </div>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 4px;">
-                        <button type="button" id="btnAiSettings" class="ai-reset-btn" title="Cài đặt AI & API Key" aria-label="Cài đặt AI"></button>
-                        <button type="button" id="btnResetAiMentor" class="ai-reset-btn" title="Làm mới hội thoại" aria-label="Làm mới hội thoại"></button>
+                    <div class="ai-header-actions">
+                        <button type="button" id="btnAiSettings" class="ai-header-text-btn" title="Cài đặt AI & API Key" aria-label="Cài đặt AI">Cài đặt</button>
+                        <button type="button" id="btnResetAiMentor" class="ai-header-text-btn" title="Làm mới hội thoại" aria-label="Làm mới hội thoại">Làm mới</button>
                         <button type="button" id="btnCloseAiMentor" class="ai-close-btn" aria-label="Đóng Trợ lý AI">✕</button>
                     </div>
                 </div>
 
                 <!-- Persona / Role Selector -->
                 <div class="ai-persona-bar">
-                    <span style="color: var(--text-muted); font-size: 0.73rem;">Vai trò AI:</span>
+                    <span>Phong cách:</span>
                     <select id="aiPersonaSelect" class="ai-persona-select" title="Chọn phong cách phản hồi của AI">
                         <option value="tutor" selected>Gia sư kiên nhẫn</option>
-                        <option value="interviewer">Phỏng vấn FAANG</option>
+                        <option value="interviewer">Phỏng vấn kỹ thuật</option>
                         <option value="professor">Giáo sư Đại học</option>
                     </select>
                 </div>
 
                 <div class="ai-mentor-body" id="aiMentorMessages">
                     <div class="ai-msg ai-msg-bot">
-                        Chào bạn! Mình là <strong>CodeLearn AI (ChatGPT C++ Tutor)</strong>.<br>
-                        Mình có thể trả lời mọi câu hỏi về C++, cấu trúc dữ liệu, thuật toán, phân tích code và gợi ý cách học hiệu quả như ChatGPT. Hãy hỏi mình bất kỳ điều gì nhé!
+                        Chào bạn! Mình là <strong>Trợ lý AI C++</strong>.<br>
+                        Bạn cần giải thích kiến thức, gợi ý làm bài hay kiểm tra lỗi code thì cứ nhắn cho mình nhé!
                     </div>
                 </div>
 
@@ -73,16 +70,11 @@
                     <button type="button" class="ai-chip" data-prompt="Giải thích lập trình hướng đối tượng OOP trong C++ là gì?">Giải thích OOP</button>
                     <button type="button" class="ai-chip" data-prompt="Con trỏ thông minh unique_ptr và shared_ptr khác nhau thế nào?">Con trỏ thông minh</button>
                     <button type="button" class="ai-chip" data-prompt="Sự khác nhau giữa struct và class trong C++?">Struct vs Class</button>
-                    <button type="button" class="ai-chip" data-prompt="Giải thích thuật toán sắp xếp nhanh QuickSort">Thuật toán QuickSort</button>
-                    <button type="button" class="ai-chip" data-prompt="Viết code C++ kiểm tra số nguyên tố tối ưu">Code số nguyên tố</button>
-                    <button type="button" class="ai-chip" data-prompt="Lỗi Segmentation fault là gì và cách phòng ngừa?">Sửa lỗi Segfault</button>
+                    <button type="button" class="ai-chip" data-prompt="Viết code C++ kiểm tra số nguyên tố tối ưu">Số nguyên tố</button>
                 </div>
 
                 <form id="aiMentorForm" class="ai-mentor-input-row">
-                    <div class="ai-input-tools">
-                        <button type="button" id="btnAiVoice" class="ai-tool-btn" title="Nhập liệu bằng giọng nói" aria-label="Nói vào micro"></button>
-                    </div>
-                    <input type="text" id="aiMentorInput" placeholder="Hỏi AI về bất kỳ điều gì trong C++..." autocomplete="off">
+                    <input type="text" id="aiMentorInput" placeholder="Nhập câu hỏi về C++..." autocomplete="off">
                     <button type="submit" id="btnSendAiMentor" class="btn btn-primary" title="Gửi câu hỏi">Gửi</button>
                 </form>
             </aside>

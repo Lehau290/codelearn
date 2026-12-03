@@ -979,47 +979,40 @@
                     <div class="ai-mentor-brand">
                         <div class="ai-avatar-circle">AI</div>
                         <div>
-                            <div style="display: flex; align-items: center; gap: 6px;">
-                                <strong>CodeLearn AI</strong>
-                                <span style="font-size: 0.68rem; background: rgba(16, 185, 129, 0.15); color: #059669; padding: 1px 6px; border-radius: 999px; font-weight: 700;">ChatGPT Mode</span>
-                                <span style="font-size: 0.68rem; background: rgba(79, 70, 229, 0.15); color: #4338ca; padding: 1px 6px; border-radius: 999px; font-weight: 700;">Data Thật VNOI</span>
-                            </div>
-                            <span style="font-size: 0.75rem; color: var(--text-muted, #64748b);">Trợ giảng C++ thông minh 24/7 (Chuẩn Olympic Tin học)</span>
+                            <strong>Trợ lý AI C++</strong>
+                            <span>Hỗ trợ học &amp; sửa code C++</span>
                         </div>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 4px;">
-                        <button type="button" id="btnAiSettings" class="ai-reset-btn" title="Cài đặt AI & API Key" aria-label="Cài đặt AI"></button>
-                        <button type="button" id="btnResetAiMentor" class="ai-reset-btn" title="Làm mới hội thoại" aria-label="Làm mới hội thoại"></button>
+                    <div class="ai-header-actions">
+                        <button type="button" id="btnAiSettings" class="ai-header-text-btn" title="Cài đặt AI & API Key" aria-label="Cài đặt AI">Cài đặt</button>
+                        <button type="button" id="btnResetAiMentor" class="ai-header-text-btn" title="Làm mới hội thoại" aria-label="Làm mới hội thoại">Làm mới</button>
                         <button type="button" id="btnCloseAiMentor" class="ai-close-btn" aria-label="Đóng Trợ lý AI">✕</button>
                     </div>
                 </div>
 
                 <!-- Persona / Role Selector -->
                 <div class="ai-persona-bar">
-                    <span style="color: var(--text-muted); font-size: 0.73rem;">Vai trò AI:</span>
+                    <span>Phong cách:</span>
                     <select id="aiPersonaSelect" class="ai-persona-select" title="Chọn phong cách phản hồi của AI">
                         <option value="tutor" selected>Gia sư kiên nhẫn</option>
-                        <option value="interviewer">Phỏng vấn FAANG</option>
+                        <option value="interviewer">Phỏng vấn kỹ thuật</option>
                         <option value="professor">Giáo sư Đại học</option>
                     </select>
                 </div>
 
                 <div class="ai-mentor-body" id="aiMentorMessages">
                     <div class="ai-msg ai-msg-bot">
-                        Chào bạn! Mình là <strong>CodeLearn AI (ChatGPT C++ Tutor)</strong>.<br>
-                        Hệ thống được trang bị <strong>100% Dữ liệu Thật từ VNOI Wiki &amp; Chuẩn Olympic Tin học (Tác giả IOI Phạm Văn Hạnh, VNU-HUS, Google)</strong>. Mình có thể giải thích chi tiết, gợi ý bài tập, đối chiếu thuật toán và review code chuẩn mực! Hãy hỏi bất kỳ điều gì hoặc chọn gợi ý bên dưới nhé.
+                        Chào bạn! Mình là <strong>Trợ lý AI C++</strong>.<br>
+                        Bạn cần giải thích bài học, gợi ý làm bài tập hay kiểm tra lỗi code trong Editor thì cứ nhắn cho mình nhé!
                     </div>
                 </div>
 
                 <!-- Quick prompt chips -->
                 <div class="ai-quick-chips">
-                    <button type="button" class="ai-chip" data-prompt="Con trỏ trong C/C++ theo chuyên đề Phạm Văn Hạnh (Huy chương Vàng IOI 2015)">Con trỏ (Phạm Văn Hạnh)</button>
-                    <button type="button" class="ai-chip" data-prompt="Thuật toán Tìm kiếm nhị phân chuẩn VNOI Wiki">Nhị phân VNOI</button>
-                    <button type="button" class="ai-chip" data-prompt="Kinh nghiệm thực tế phỏng vấn kỹ thuật tại Google">Phỏng vấn Google</button>
                     <button type="button" class="ai-chip" data-prompt="Gợi ý cách giải bài tập hiện tại">Gợi ý làm bài</button>
                     <button type="button" class="ai-chip" data-prompt="Kiểm tra xem code trong editor có lỗi gì không">Kiểm tra lỗi code</button>
-                    <button type="button" class="ai-chip" data-prompt="Con trỏ thông minh unique_ptr và shared_ptr khác nhau thế nào?">Con trỏ thông minh</button>
-                    <button type="button" class="ai-chip" data-prompt="Thuật toán quy hoạch động Cái túi (Knapsack) chuẩn VNOI">DP Cái túi</button>
+                    <button type="button" class="ai-chip" data-prompt="Con trỏ trong C/C++ theo chuyên đề Phạm Văn Hạnh">Con trỏ C++</button>
+                    <button type="button" class="ai-chip" data-prompt="Thuật toán Tìm kiếm nhị phân chuẩn VNOI Wiki">Tìm kiếm nhị phân</button>
                 </div>
 
                 <!-- Attached code indicator -->
@@ -1029,11 +1022,8 @@
                 </div>
 
                 <form id="aiMentorForm" class="ai-mentor-input-row">
-                    <div class="ai-input-tools">
-                        <button type="button" id="btnAiAttachCode" class="ai-tool-btn" title="Đính kèm code từ Editor" aria-label="Đính kèm code"></button>
-                        <button type="button" id="btnAiVoice" class="ai-tool-btn" title="Nhập liệu bằng giọng nói" aria-label="Nói vào micro"></button>
-                    </div>
-                    <input type="text" id="aiMentorInput" placeholder="Hỏi AI về code hoặc cú pháp C++..." autocomplete="off">
+                    <button type="button" id="btnAiAttachCode" class="ai-attach-btn" title="Đính kèm code từ Editor" aria-label="Đính kèm code">+ Code</button>
+                    <input type="text" id="aiMentorInput" placeholder="Nhập câu hỏi về bài học hoặc code..." autocomplete="off">
                     <button type="submit" id="btnSendAiMentor" class="btn btn-primary" title="Gửi câu hỏi">Gửi</button>
                 </form>
             </aside>
