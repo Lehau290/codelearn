@@ -13035,4 +13035,10 @@ body.dark-theme .btn-focus-mode:hover {
     background: #f59e0b;
 }
 
+/* Keep Focus Mode Top Bar Empty & Clean */
+.focus-mode-bar .focus-mode-inner {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
 
