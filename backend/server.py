@@ -61,6 +61,10 @@ class SimpleRateLimiter:
                 return False, retry_after
             valid_records.append(now)
             self._history[key] = valid_records
+            if len(self._history) > 500:
+                stale_keys = [k for k, v in self._history.items() if not v or v[-1] < cutoff]
+                for k in stale_keys:
+                    del self._history[k]
             return True, 0
 
 rate_limiter = SimpleRateLimiter()
@@ -75,7 +79,10 @@ class CodeLearnHandler(SimpleHTTPRequestHandler):
     # Helper Utilities
     # ---------------------------------------------------------
     def end_headers(self):
-        """Adds no-cache headers for static assets so browser always receives latest code."""
+        """Adds security and no-cache headers so browser always receives latest code."""
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         if not getattr(self, "path", "").startswith("/api/"):
             self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
             self.send_header("Pragma", "no-cache")
@@ -147,7 +154,21 @@ class CodeLearnHandler(SimpleHTTPRequestHandler):
 
         # Route /api/*
         if path.startswith("/api/"):
-            return self.handle_api_get(path, query)
+            try:
+                return self.handle_api_get(path, query)
+            except Exception as e:
+                return self.send_json(500, {"error": f"Lỗi máy chủ nội bộ: {str(e)}"})
+
+        # Block direct static access to sensitive backend/config/db/source files
+        lower_path = urllib.parse.unquote(path).lower()
+        blocked_prefixes = ("/backend/", "/.git", "/__pycache__", "/.env")
+        blocked_exts = (".py", ".db", ".db-wal", ".db-shm", ".sqlite", ".sql", ".log", ".bat")
+        if (
+            any(lower_path.startswith(p) for p in blocked_prefixes)
+            or lower_path.endswith(blocked_exts)
+            or "config.json" in lower_path
+        ):
+            return self.send_json(403, {"error": "Truy cập bị từ chối."})
 
         # Serve index.html or home.html on root
         if path == "/" or path == "":
@@ -2588,11 +2609,15 @@ class CodeLearnHandler(SimpleHTTPRequestHandler):
                 conn.close()
                 return self.send_json(404, {"error": "Không tìm thấy người dùng."})
 
-            for tbl in ["user_sessions", "user_progress", "submissions", "comments", "ai_chat_history", "activity_logs", "certificates"]:
+            for tbl in ["sessions", "progress", "submissions", "settings", "certificates", "user_achievements", "comments", "activity_logs", "ai_chat_messages"]:
                 try:
                     cursor.execute(f"DELETE FROM {tbl} WHERE user_id = ?", (uid,))
                 except Exception:
                     pass
+            try:
+                cursor.execute("DELETE FROM announcements WHERE author_id = ?", (uid,))
+            except Exception:
+                pass
             cursor.execute("DELETE FROM users WHERE id = ?", (uid,))
             conn.commit()
             conn.close()

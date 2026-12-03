@@ -34,10 +34,10 @@ def get_user_from_token(token: str) -> dict | None:
     now = datetime.now().isoformat()
     
     cursor.execute("""
-        SELECT u.id, u.username, u.email, u.full_name, u.role, u.avatar, u.created_at
+        SELECT u.id, u.username, u.email, u.full_name, u.role, u.avatar, u.status, u.created_at
         FROM sessions s
         JOIN users u ON s.user_id = u.id
-        WHERE s.token = ? AND s.expires_at > ?
+        WHERE s.token = ? AND s.expires_at > ? AND (u.status IS NULL OR u.status != 'suspended')
     """, (token, now))
     
     row = cursor.fetchone()
