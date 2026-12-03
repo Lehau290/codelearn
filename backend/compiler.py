@@ -347,6 +347,179 @@ def analyze_code_quality(code: str) -> dict:
         "bestPractices": best_practices
     }
 
+def _extract_lesson_sections(lesson_content: str) -> list[str]:
+    """Extracts clean section headings from HTML or Markdown lesson content."""
+    if not lesson_content:
+        return []
+    sections = []
+    # HTML headings <h2>, <h3>
+    for m in re.finditer(r'<h[1-4][^>]*>(.*?)</h[1-4]>', lesson_content, flags=re.IGNORECASE | re.DOTALL):
+        txt = re.sub(r'<[^>]+>', '', m.group(1)).strip()
+        if txt and len(txt) < 100 and txt not in sections:
+            sections.append(txt)
+    # Markdown headings #, ##, ###
+    for line in lesson_content.splitlines():
+        s = line.strip()
+        if re.match(r'^#{1,3}\s+', s):
+            txt = re.sub(r'^#{1,3}\s+', '', s).strip()
+            if txt and len(txt) < 100 and txt not in sections:
+                sections.append(txt)
+    return sections[:8]
+
+
+def _pick_review_section(lesson_title: str, lesson_content: str, err_msg: str, code: str) -> str:
+    """Matches the student's error or missing concept to the exact section in the current lesson."""
+    sections = _extract_lesson_sections(lesson_content)
+    err_low = (err_msg or "").lower()
+    code_low = (code or "").lower()
+
+    # 1. Missing basic C++ skeleton (#include, main, does not name a type)
+    if (
+        "#include" not in code_low
+        or "main(" not in code_low
+        or "does not name a type" in err_low
+        or "undefined reference to" in err_low
+    ):
+        for s in sections:
+            sl = s.lower()
+            if any(k in sl for k in ["cấu trúc", "chương trình", "giới thiệu", "khởi đầu", "cú pháp", "tổng quan"]):
+                return s
+        return sections[0] if sections else (lesson_title or "Cấu trúc chương trình C++ cơ bản")
+
+    # 2. Input/Output errors
+    if "cout" in err_low or "cin" in err_low or "operator<<" in err_low or "operator>>" in err_low or "iostream" in err_low:
+        for s in sections:
+            sl = s.lower()
+            if any(k in sl for k in ["nhập", "xuất", "cout", "cin", "thư viện"]):
+                return s
+
+    # 3. Variable / Type / Declaration errors
+    if "not declared" in err_low or "expected ';'" in err_low or "conversion" in err_low:
+        for s in sections:
+            sl = s.lower()
+            if any(k in sl for k in ["biến", "kiểu dữ liệu", "khai báo", "cú pháp"]):
+                return s
+
+    return sections[0] if sections else (lesson_title or "Lý thuyết trọng tâm của bài học")
+
+
+def _diagnose_compile_error(err_msg: str, code: str) -> list[str]:
+    """Translates g++ compiler stderr into exact, detailed Vietnamese diagnostics."""
+    details = []
+    if not err_msg:
+        return ["Mã nguồn có lỗi cú pháp khiến g++ không thể biên dịch."]
+
+    # Parse lines matching solution.cpp:<line>:<col>: error: <msg>
+    seen = set()
+    for line in err_msg.splitlines():
+        m = re.search(r'solution\.cpp:(\d+):(?:\d+:)?\s*error:\s*(.+)', line)
+        if not m:
+            continue
+        ln = m.group(1)
+        raw_err = m.group(2).strip()
+        key = (ln, raw_err)
+        if key in seen:
+            continue
+        seen.add(key)
+
+        tok_m = re.search(r"'([^']+)'", raw_err)
+        tok = tok_m.group(1) if tok_m else ""
+
+        if "does not name a type" in raw_err:
+            details.append(f"Dòng {ln}: '{tok}' không phải là kiểu dữ liệu hay câu lệnh C++ hợp lệ (hoặc đang viết lệnh bên ngoài hàm main()).")
+        elif "expected ';'" in raw_err:
+            details.append(f"Dòng {ln}: Thiếu dấu chấm phẩy ';' để kết thúc câu lệnh.")
+        elif "was not declared in this scope" in raw_err:
+            details.append(f"Dòng {ln}: '{tok}' chưa được khai báo (kiểm tra lại tên biến/hàm, thư viện #include hoặc 'using namespace std;').")
+        elif "expected '}'" in raw_err:
+            details.append(f"Dòng {ln}: Thiếu dấu ngoặc nhọn đóng '}}' cho khối lệnh hoặc hàm main().")
+        elif "expected ')'" in raw_err:
+            details.append(f"Dòng {ln}: Thiếu dấu ngoặc tròn đóng ')'.")
+        elif "no match for 'operator<<'" in raw_err or "no match for 'operator>>'" in raw_err:
+            details.append(f"Dòng {ln}: Sai toán tử nhập/xuất (dùng 'cout << ...' để in, 'cin >> ...' để nhập) hoặc sai kiểu dữ liệu.")
+        elif "undefined reference to `main'" in raw_err or "undefined reference to 'main'" in raw_err:
+            details.append("Thiếu hàm khởi đầu bắt buộc 'int main() { ... return 0; }'.")
+        else:
+            details.append(f"Dòng {ln}: {raw_err}")
+        if len(details) >= 3:
+            break
+
+    if "#include" not in (code or "").lower():
+        details.append("Thiếu khai báo thư viện chuẩn ở đầu chương trình (ví dụ: #include <iostream>).")
+    if "main(" not in (code or "").lower():
+        details.append("Chưa có hàm chính 'int main() { ... return 0; }' để chương trình bắt đầu chạy.")
+
+    return details or [err_msg.strip().splitlines()[0]]
+
+
+def _analyze_actual_strengths(code: str, compiled: bool, passed_count: int = 0, total_tc: int = 0, matched_kw: list = None, code_quality: dict = None) -> list[str]:
+    """Only reports genuine strengths actually present in the submitted code (no fake praise)."""
+    strengths = []
+    code_low = (code or "").lower()
+
+    if "#include" in code_low:
+        strengths.append("Đã khai báo thư viện chuẩn (#include) ở đầu chương trình.")
+    if "using namespace std" in code_low or "std::" in code_low:
+        strengths.append("Đã sử dụng không gian tên chuẩn std đúng cách.")
+    if re.search(r'\bint\s+main\s*\(', code_low):
+        strengths.append("Có hàm khởi đầu 'int main()' đúng chuẩn C++.")
+    if compiled:
+        strengths.append("Mã nguồn biên dịch thành công qua g++ không có lỗi cú pháp.")
+    if total_tc > 0 and passed_count > 0:
+        strengths.append(f"Vượt qua chính xác {passed_count}/{total_tc} bộ test kiểm thử.")
+    if matched_kw:
+        strengths.append(f"Áp dụng đúng từ khóa/cú pháp trọng tâm: {', '.join(matched_kw)}.")
+    if "return 0;" in code_low and compiled:
+        strengths.append("Có lệnh 'return 0;' chuẩn mực kết thúc hàm main().")
+
+    if not strengths:
+        strengths.append("Chưa có phần nào đạt yêu cầu vì bài làm chưa có cấu trúc C++ hợp lệ.")
+    return strengths
+
+
+def _build_review_orientation(
+    lesson_title: str,
+    lesson_content: str,
+    stage: str,
+    err_msg: str = "",
+    code: str = "",
+    missing_kw: list = None,
+    first_fail_tc: dict = None
+) -> str:
+    """Generates specific advice telling the student which exact lesson section to review and how to fix."""
+    section_name = _pick_review_section(lesson_title, lesson_content, err_msg, code)
+    lesson_ref = f"bài '{lesson_title}'" if lesson_title else "bài học hiện tại"
+
+    if stage == "compile":
+        code_low = (code or "").lower()
+        if "#include" not in code_low or "main(" not in code_low:
+            return (
+                f"Bạn cần ôn lại phần \"{section_name}\" trong {lesson_ref} để nắm chắc khung chương trình C++ chuẩn "
+                f"(#include <iostream>, using namespace std;, int main() {{ ... return 0; }}). "
+                f"Sau đó xóa đoạn code lỗi hiện tại và viết lại đầy đủ khung chương trình theo đề bài."
+            )
+        return (
+            f"Hãy xem lại phần \"{section_name}\" trong {lesson_ref} để kiểm tra lại quy tắc cú pháp, "
+            f"kiểu dữ liệu và dấu chấm phẩy ';'. Sửa từng lỗi theo đúng số dòng g++ đã chỉ ra ở mục Cần cải thiện rồi chạy thử lại."
+        )
+
+    if stage == "wrong_answer":
+        parts = [f"Hãy ôn lại phần \"{section_name}\" trong {lesson_ref} để đối chiếu lại cách xử lý logic và định dạng in kết quả."]
+        if first_fail_tc and not first_fail_tc.get("isHidden"):
+            exp_val = str(first_fail_tc.get("expected", "")).strip()
+            act_val = str(first_fail_tc.get("actual", "")).strip()
+            inp_val = str(first_fail_tc.get("input", "")).strip()
+            parts.append(
+                f"Ở Test #{first_fail_tc.get('order', 1)} (Input: {inp_val or 'Không có'}), "
+                f"chương trình in ra '{act_val}' nhưng đề bài yêu cầu chính xác là '{exp_val}'."
+            )
+        if missing_kw:
+            parts.append(f"Lưu ý đề bài yêu cầu sử dụng kiến thức/từ khóa: {', '.join(missing_kw)}.")
+        return " ".join(parts)
+
+    return f"Bạn đã nắm vững kiến thức phần \"{section_name}\" của {lesson_ref}. Hãy tiếp tục luyện tập bài tiếp theo!"
+
+
 def evaluate_exercise(
     code: str, 
     expected_output: str = "", 
@@ -354,7 +527,11 @@ def evaluate_exercise(
     stdin_input: str = "", 
     test_cases: list = None,
     lesson_title: str = "",
-    lesson_id: str = ""
+    lesson_id: str = "",
+    lesson_chapter: str = "",
+    lesson_content: str = "",
+    exercise_title: str = "",
+    exercise_description: str = ""
 ) -> dict:
     """
     AI Chấm & Đánh giá bài làm C++:
@@ -476,21 +653,27 @@ def evaluate_exercise(
             if compile_proc.returncode != 0:
                 err_msg = re.sub(re.escape(src_path), "solution.cpp", compile_proc.stderr)
                 first_line_err = err_msg.strip().split("\n")[0] if err_msg else "Lỗi cú pháp không xác định"
+                diag_improvements = _diagnose_compile_error(err_msg, code)
+                real_strengths = _analyze_actual_strengths(code, compiled=False, code_quality=code_quality)
+                review_advice = _build_review_orientation(
+                    lesson_title=lesson_title,
+                    lesson_content=lesson_content,
+                    stage="compile",
+                    err_msg=err_msg,
+                    code=code
+                )
                 return {
                     "passed": False,
                     "score": 25,
                     "comprehensionPercent": 25,
                     "comprehensionLevel": "Cần sửa lỗi biên dịch",
                     "summary": f"Chương trình gặp lỗi biên dịch cú pháp: {first_line_err}",
-                    "advice": "Hãy đọc kỹ thông báo lỗi của g++ phía trên, kiểm tra lại dấu chấm phẩy `;`, tên biến và hàm `main()`.",
+                    "advice": review_advice,
                     "execution": {"success": False, "stage": "compile", "error": err_msg.strip(), "output": "", "compile_time_ms": round(compile_time_ms, 2)},
                     "output": "",
                     "error": err_msg.strip(),
-                    "strengths": ["Đã có nỗ lực triển khai cấu trúc chương trình C++."],
-                    "improvements": [
-                        f"Lỗi biên dịch: {first_line_err}",
-                        "Rà soát lại cú pháp đóng mở ngoặc `{ }` và khai báo thư viện `#include <iostream>`."
-                    ],
+                    "strengths": real_strengths,
+                    "improvements": diag_improvements,
                     "testCases": [],
                     "aiReview": code_quality
                 }
@@ -577,8 +760,16 @@ def evaluate_exercise(
             else:
                 kw_ratio = 1.0
 
-            strengths = ["Mã nguồn biên dịch thành công không có lỗi cú pháp."]
+            strengths = _analyze_actual_strengths(
+                code,
+                compiled=True,
+                passed_count=passed_count,
+                total_tc=total_tc,
+                matched_kw=matched_kw,
+                code_quality=code_quality
+            )
             improvements = []
+            first_fail_tc = next((t for t in test_results if not t.get("passed")), None)
 
             if passed_count == total_tc:
                 base_score = 85
@@ -586,53 +777,57 @@ def evaluate_exercise(
                 clean_pts = 5 if ("return 0;" in code) else 0
                 score = min(100, base_score + kw_pts + clean_pts)
                 passed = True
-                strengths.append(f"Vượt qua xuất sắc toàn bộ {total_tc}/{total_tc} bộ test kiểm thử.")
                 if score >= 90:
                     comprehension_level = "Hiểu bài xuất sắc (90%+)"
                 else:
                     comprehension_level = "Đạt yêu cầu vững vàng (75%+)"
                 summary = f"Tuyệt vời! Bạn đã vượt qua toàn bộ {total_tc}/{total_tc} test case với điểm số xuất sắc ({score}/100). Thuật toán tối ưu ({code_quality['timeComplexity']}) và phong cách code sạch sẽ."
-                advice = "Bạn đã nắm vững trọn vẹn kiến thức của bài học này. Hãy tiếp tục thử thách với các bài nâng cao hoặc tối ưu hóa thêm bộ nhớ!"
+                advice = _build_review_orientation(lesson_title, lesson_content, stage="passed", code=code)
             elif passed_count > 0:
                 # Làm sai một phần -> CHO SAI (passed = False)
                 score = max(30, min(65, 30 + int((passed_count / total_tc) * 30)))
                 passed = False
                 comprehension_level = f"Chưa đạt yêu cầu ({passed_count}/{total_tc} tests)"
                 summary = f"Bài làm CHƯA ĐẠT ({score}/100): Chỉ vượt qua {passed_count}/{total_tc} test case. Chương trình chưa thỏa mãn mọi trường hợp kiểm thử của đề bài."
-                advice = "Đọc kỹ lại yêu cầu đề bài, xem các test case bị sai kết quả để điều chỉnh thuật toán cho toàn diện."
                 improvements.append(f"Chỉ vượt qua {passed_count}/{total_tc} bộ test. Cần kiểm tra lại các trường hợp biên hoặc định dạng xuất.")
+                if first_fail_tc and not first_fail_tc.get("isHidden"):
+                    improvements.append(
+                        f"Test #{first_fail_tc.get('order')}: In ra '{str(first_fail_tc.get('actual', '')).strip()}', nhưng kỳ vọng '{str(first_fail_tc.get('expected', '')).strip()}'."
+                    )
+                advice = _build_review_orientation(
+                    lesson_title, lesson_content, stage="wrong_answer", code=code, missing_kw=missing_kw, first_fail_tc=first_fail_tc
+                )
             else:
                 # Làm sai hoàn toàn hoặc không khớp kết quả -> CHO SAI (passed = False, 20 điểm)
                 score = 20
                 passed = False
                 comprehension_level = "Bài làm SAI - Không đạt yêu cầu"
                 summary = f"Bài làm SAI KẾT QUẢ ({score}/100): Không vượt qua test case nào (0/{total_tc}). Chương trình chạy không đúng theo yêu cầu của đề bài."
-                advice = "Thuật toán hoặc định dạng xuất của bạn không chính xác. Hãy xem kỹ yêu cầu đề bài, đối chiếu kết quả kỳ vọng ở các test case để sửa lại logic."
                 improvements.append(f"Chưa vượt qua bộ test nào (0/{total_tc}). Vui lòng kiểm tra lại thuật toán tính toán và định dạng in ấn theo đề bài.")
+                if first_fail_tc and not first_fail_tc.get("isHidden"):
+                    improvements.append(
+                        f"Test #{first_fail_tc.get('order')}: In ra '{str(first_fail_tc.get('actual', '')).strip()}', nhưng kỳ vọng '{str(first_fail_tc.get('expected', '')).strip()}'."
+                    )
+                advice = _build_review_orientation(
+                    lesson_title, lesson_content, stage="wrong_answer", code=code, missing_kw=missing_kw, first_fail_tc=first_fail_tc
+                )
 
-            if test_keywords:
-                if kw_ratio >= 0.8:
-                    strengths.append(f"Vận dụng tốt các từ khóa trọng tâm: {', '.join(matched_kw)}.")
-                else:
-                    if missing_kw:
-                        improvements.append(f"Cần áp dụng thêm các cú pháp trọng tâm của bài: {', '.join(missing_kw)}.")
-
-            if "return 0;" in code:
-                strengths.append("Có lệnh `return 0;` chuẩn mực kết thúc hàm main().")
+            if test_keywords and missing_kw:
+                improvements.append(f"Cần áp dụng thêm các cú pháp trọng tâm của bài: {', '.join(missing_kw)}.")
 
             # Thêm các best practice từ static analysis
             for bp in code_quality.get("bestPractices", []):
                 if "Cảnh báo" in bp:
                     improvements.append(bp)
-                else:
+                elif bp not in strengths:
                     strengths.append(bp)
 
             if vnoi_benchmark:
                 if passed:
                     strengths.append(f"Mã nguồn tương thích tốt với chuẩn học thuật VNOI Wiki ({vnoi_benchmark['title']}).")
                 else:
-                    improvements.append(f"Tham khảo thuật toán chuẩn tại bài viết VNOI Wiki: '{vnoi_benchmark['title']}' (Tác giả: {vnoi_benchmark['author']}).")
-                advice += f"\n\n**Tiêu chuẩn Học thuật Thật (VNOI Wiki):** Bài học này đối chiếu trực tiếp với chuyên đề *'{vnoi_benchmark['title']}'* do **{vnoi_benchmark['author']}** biên soạn."
+                    improvements.append(f"Tham khảo chuẩn thuật toán VNOI Wiki: '{vnoi_benchmark['title']}' (Tác giả: {vnoi_benchmark['author']}).")
+                advice += f" (Đối chiếu chuẩn học thuật VNOI Wiki: '{vnoi_benchmark['title']}' - {vnoi_benchmark['author']}.)"
 
             return {
                 "passed": passed,
@@ -670,20 +865,27 @@ def evaluate_exercise(
         score = 25
         err_msg = run_res.get("error", "")
         first_err = err_msg.split("\n")[0] if err_msg else "Lỗi cú pháp"
-        improvements.append(f"Mã nguồn chưa biên dịch được: {first_err}")
-        improvements.append("Kiểm tra lại cấu trúc hàm main, dấu chấm phẩy ';' và thư viện #include <iostream>.")
+        diag_improvements = _diagnose_compile_error(err_msg, code)
+        real_strengths = _analyze_actual_strengths(code, compiled=False, code_quality=code_quality)
+        review_advice = _build_review_orientation(
+            lesson_title=lesson_title,
+            lesson_content=lesson_content,
+            stage="compile",
+            err_msg=err_msg,
+            code=code
+        )
         return {
             "passed": False,
             "score": score,
             "comprehensionPercent": score,
             "comprehensionLevel": "Cần sửa lỗi cú pháp",
             "summary": f"Chương trình chưa thể biên dịch: {first_err}",
-            "advice": "Hãy sửa các lỗi cú pháp trước khi nộp bài để đạt kết quả tốt nhất.",
+            "advice": review_advice,
             "execution": run_res,
             "output": "",
             "error": run_res.get("error", ""),
-            "strengths": ["Đã cố gắng viết cấu trúc chương trình C++."],
-            "improvements": improvements,
+            "strengths": real_strengths,
+            "improvements": diag_improvements,
             "aiReview": code_quality
         }
 
@@ -742,7 +944,14 @@ def evaluate_exercise(
         score = 20
         comprehension_level = "Bài làm SAI - Không đạt yêu cầu"
         summary = f"Bài làm SAI KẾT QUẢ ({score}/100): Kết quả đầu ra '{norm_actual or 'rỗng'}' không đúng theo yêu cầu đề bài (Kỳ vọng: '{norm_expected}')."
-        advice = "Hãy đọc kỹ yêu cầu đề bài, kiểm tra lại biến và câu lệnh cout để in đúng kết quả mong đợi."
+        advice = _build_review_orientation(
+            lesson_title,
+            lesson_content,
+            stage="wrong_answer",
+            code=code,
+            missing_kw=missing_kw,
+            first_fail_tc={"order": 1, "input": stdin_input, "expected": norm_expected, "actual": norm_actual or "rỗng", "isHidden": False}
+        )
     else:
         passed = True
         base_score = 85
@@ -751,18 +960,17 @@ def evaluate_exercise(
         if score >= 90:
             comprehension_level = "Hiểu bài xuất sắc (90%+)"
             summary = f"Rất xuất sắc! Chương trình C++ của bạn chạy chuẩn xác ({score}/100), tốc độ thực thi nhanh và phong cách lập trình sạch."
-            advice = "Bạn nắm rất vững chuyên đề này. Hãy sẵn sàng cho bài học tiếp theo!"
         else:
             comprehension_level = "Đạt yêu cầu (75%+)"
             summary = f"Đạt chuẩn ({score}/100). Chương trình chạy đúng theo yêu cầu đề bài."
-            advice = "Hãy hoàn thiện các chi tiết nhỏ trong phần gợi ý cải thiện để đạt mức điểm tối đa."
+        advice = _build_review_orientation(lesson_title, lesson_content, stage="passed", code=code)
 
     if vnoi_benchmark:
         if passed:
             strengths.append(f"Mã nguồn tương thích tốt với chuẩn học thuật VNOI Wiki ({vnoi_benchmark['title']}).")
         else:
-            improvements.append(f"Tham khảo thuật toán chuẩn tại bài viết VNOI Wiki: '{vnoi_benchmark['title']}' (Tác giả: {vnoi_benchmark['author']}).")
-        advice += f"\n\n**Tiêu chuẩn Học thuật Thật (VNOI Wiki):** Bài học này đối chiếu trực tiếp với chuyên đề *'{vnoi_benchmark['title']}'* do **{vnoi_benchmark['author']}** biên soạn."
+            improvements.append(f"Tham khảo chuẩn thuật toán VNOI Wiki: '{vnoi_benchmark['title']}' (Tác giả: {vnoi_benchmark['author']}).")
+        advice += f" (Đối chiếu chuẩn học thuật VNOI Wiki: '{vnoi_benchmark['title']}' - {vnoi_benchmark['author']}.)"
 
     return {
         "passed": passed,

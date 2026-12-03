@@ -1155,21 +1155,30 @@ class CodeLearnHandler(SimpleHTTPRequestHandler):
             db_test_cases = [dict(r) for r in cursor.fetchall()]
 
             # If not provided, fetch from database exercises
-            if not expected_output and lesson_id and exercise_id:
-                cursor.execute("SELECT expected_output, test_keywords FROM exercises WHERE lesson_id = ? AND id = ?", (lesson_id, exercise_id))
+            exercise_title = ""
+            exercise_description = ""
+            if lesson_id and exercise_id:
+                cursor.execute("SELECT title, description, expected_output, test_keywords FROM exercises WHERE lesson_id = ? AND id = ?", (lesson_id, exercise_id))
                 ex_row = cursor.fetchone()
                 if ex_row:
-                    expected_output = ex_row["expected_output"]
-                    test_keywords = json.loads(ex_row["test_keywords"] or "[]")
+                    exercise_title = ex_row["title"] or ""
+                    exercise_description = ex_row["description"] or ""
+                    if not expected_output:
+                        expected_output = ex_row["expected_output"]
+                        test_keywords = json.loads(ex_row["test_keywords"] or "[]")
 
-            # Lấy tiêu đề bài học để đối chiếu với dữ liệu thật VNOI
+            # Lấy tiêu đề, chương và nội dung bài học để AI định hướng ôn tập chính xác từng phần
             lesson_title = ""
+            lesson_chapter = ""
+            lesson_content = ""
             if lesson_id:
                 try:
-                    cursor.execute("SELECT title FROM lessons WHERE id = ?", (lesson_id,))
+                    cursor.execute("SELECT title, chapter, content FROM lessons WHERE id = ?", (lesson_id,))
                     l_row = cursor.fetchone()
                     if l_row:
-                        lesson_title = l_row["title"]
+                        lesson_title = l_row["title"] or ""
+                        lesson_chapter = l_row["chapter"] or ""
+                        lesson_content = l_row["content"] or ""
                 except Exception:
                     pass
 
@@ -1180,7 +1189,11 @@ class CodeLearnHandler(SimpleHTTPRequestHandler):
                 stdin_input=stdin_val, 
                 test_cases=db_test_cases,
                 lesson_title=lesson_title,
-                lesson_id=lesson_id
+                lesson_id=lesson_id,
+                lesson_chapter=lesson_chapter,
+                lesson_content=lesson_content,
+                exercise_title=exercise_title,
+                exercise_description=exercise_description
             )
 
             # Record submission in database

@@ -13206,4 +13206,10 @@ body.dark-theme .btn-focus-mode:hover {
     color: var(--primary);
 }
 
+/* AI Evaluation Box Font & Clean Styling */
+#aiFeedback,
+#aiFeedback *:not(code):not(pre) {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
 

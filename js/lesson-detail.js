@@ -1561,47 +1561,6 @@ function showGradingResult(
     } else if (testCasesBox) {
         testCasesBox.hidden = true;
     }
-
-    // Nút Hỏi AI về bài làm
-    const btnAskAiGrading = document.getElementById("btnAskAiAboutGrading");
-    if (btnAskAiGrading) {
-        btnAskAiGrading.onclick = () => {
-            const mentorToggle = document.getElementById("btnToggleAiMentor");
-            const mentorPanel = document.getElementById("aiMentorPanel");
-            if (mentorPanel && mentorPanel.hidden && mentorToggle) {
-                mentorToggle.click();
-            }
-            if (window._sendAiPrompt) {
-                const prompt = `Chào AI, bài làm C++ vừa rồi của tôi đạt ${result.score}/100 điểm (${result.comprehensionLevel || 'Đánh giá'}). ${result.summary || ''} Hãy giải thích chi tiết nguyên nhân và hướng dẫn tôi tối ưu hóa thuật toán hoặc sửa lỗi này nhé!`;
-                window._sendAiPrompt(prompt);
-            }
-        };
-    }
-
-    // Ghi nhận chứng chỉ Chế độ Khóa màn hình (nếu có kích hoạt)
-    if (window._getFocusModeStatus) {
-        const fStatus = window._getFocusModeStatus();
-        const existingCert = document.getElementById("focusGradingCertBadge");
-        if (existingCert) existingCert.remove();
-
-        if (fStatus && fStatus.isFocusMode) {
-            const certDiv = document.createElement("div");
-            certDiv.id = "focusGradingCertBadge";
-            certDiv.style.cssText = "margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;";
-            if (fStatus.violationCount === 0) {
-                certDiv.style.background = "#ecfdf5";
-                certDiv.style.border = "1px solid #a7f3d0";
-                certDiv.style.color = "#065f46";
-                certDiv.innerHTML = "<strong>CHỨNG NHẬN TẬP TRUNG:</strong> Hoàn thành bài làm trong Chế độ Khóa màn hình đạt chuẩn trung thực (0 lần vi phạm rời trang).";
-            } else {
-                certDiv.style.background = "#fff1f2";
-                certDiv.style.border = "1px solid #fecdd3";
-                certDiv.style.color = "#9f1239";
-                certDiv.innerHTML = `<strong>CẢNH BÁO GIÁM SÁT:</strong> Trong phiên làm bài ghi nhận <strong>${fStatus.violationCount} lần rời khỏi màn hình</strong>.`;
-            }
-            feedbackBox.appendChild(certDiv);
-        }
-    }
 }
 
 
