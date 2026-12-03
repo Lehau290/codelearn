@@ -270,7 +270,7 @@ def print_cli_stats():
     check = check_integrity()
 
     print("=" * 60)
-    print("📊 THỐNG KÊ CƠ SỞ DỮ LIỆU CODELEARN C++ (DATABASE DASHBOARD)")
+    print("THỐNG KÊ CƠ SỞ DỮ LIỆU CODELEARN C++ (DATABASE DASHBOARD)")
     print("=" * 60)
     print(f"• Đường dẫn file : {stats.get('path')}")
     print(f"• Kích thước     : {stats.get('size_kb')} KB")

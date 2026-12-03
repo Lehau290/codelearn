@@ -85,7 +85,7 @@ def compile_and_run(code: str, stdin_input: str = "", timeout_sec: int = 5) -> d
             "success": False,
             "stage": "security",
             "output": "",
-            "error": f"⚠️ Từ chối thực thi vì lý do bảo mật máy chủ: {security_reason}.",
+            "error": f"Từ chối thực thi vì lý do bảo mật máy chủ: {security_reason}.",
             "execution_time_ms": 0,
             "compiler": get_compiler_version()
         }
@@ -399,7 +399,7 @@ def evaluate_exercise(
                 "advice": "Vui lòng chỉ sử dụng các thư viện chuẩn C++ cho phép và không can thiệp vào tệp hệ thống.",
                 "execution": {"success": False, "stage": "security", "error": security_reason, "output": ""},
                 "output": "",
-                "error": f"⚠️ Từ chối thực thi vì lý do bảo mật máy chủ: {security_reason}.",
+                "error": f"Từ chối thực thi vì lý do bảo mật máy chủ: {security_reason}.",
                 "strengths": [],
                 "improvements": ["Không sử dụng các lệnh hệ thống hoặc file stream nguy hiểm."],
                 "testCases": [],
@@ -632,7 +632,7 @@ def evaluate_exercise(
                     strengths.append(f"Mã nguồn tương thích tốt với chuẩn học thuật VNOI Wiki ({vnoi_benchmark['title']}).")
                 else:
                     improvements.append(f"Tham khảo thuật toán chuẩn tại bài viết VNOI Wiki: '{vnoi_benchmark['title']}' (Tác giả: {vnoi_benchmark['author']}).")
-                advice += f"\n\n📚 **Tiêu chuẩn Học thuật Thật (VNOI Wiki):** Bài học này đối chiếu trực tiếp với chuyên đề *'{vnoi_benchmark['title']}'* do **{vnoi_benchmark['author']}** biên soạn."
+                advice += f"\n\n**Tiêu chuẩn Học thuật Thật (VNOI Wiki):** Bài học này đối chiếu trực tiếp với chuyên đề *'{vnoi_benchmark['title']}'* do **{vnoi_benchmark['author']}** biên soạn."
 
             return {
                 "passed": passed,
@@ -762,7 +762,7 @@ def evaluate_exercise(
             strengths.append(f"Mã nguồn tương thích tốt với chuẩn học thuật VNOI Wiki ({vnoi_benchmark['title']}).")
         else:
             improvements.append(f"Tham khảo thuật toán chuẩn tại bài viết VNOI Wiki: '{vnoi_benchmark['title']}' (Tác giả: {vnoi_benchmark['author']}).")
-        advice += f"\n\n📚 **Tiêu chuẩn Học thuật Thật (VNOI Wiki):** Bài học này đối chiếu trực tiếp với chuyên đề *'{vnoi_benchmark['title']}'* do **{vnoi_benchmark['author']}** biên soạn."
+        advice += f"\n\n**Tiêu chuẩn Học thuật Thật (VNOI Wiki):** Bài học này đối chiếu trực tiếp với chuyên đề *'{vnoi_benchmark['title']}'* do **{vnoi_benchmark['author']}** biên soạn."
 
     return {
         "passed": passed,
@@ -903,14 +903,14 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["oop", "hướng đối tượng", "lập trình hướng đối tượng", "đối tượng"],
         "title": "Lập trình hướng đối tượng (OOP) trong C++",
         "reply": (
-            "### 🏛️ Lập trình Hướng đối tượng (OOP) trong C++\n\n"
+            "### Lập trình Hướng đối tượng (OOP) trong C++\n\n"
             "OOP (Object-Oriented Programming) là phương pháp lập trình tổ chức mã nguồn xoay quanh các **Đối tượng (Objects)** và **Lớp (Classes)**, giúp mô phỏng thế giới thực, tái sử dụng và bảo trì mã nguồn hiệu quả.\n\n"
-            "#### 🌟 4 Trụ cột cốt lõi của OOP:\n\n"
+            "#### 4 Trụ cột cốt lõi của OOP:\n\n"
             "1. **Đóng gói (Encapsulation):** Gộp dữ liệu (thuộc tính) và hàm xử lý (phương thức) vào trong một lớp; che giấu dữ liệu bằng các quyền truy cập `private`, `protected`, `public`.\n"
             "2. **Kế thừa (Inheritance):** Cho phép lớp con kế thừa các thuộc tính và phương thức từ lớp cha (`class Dog : public Animal`), giúp tái sử dụng mã nguồn.\n"
             "3. **Đa hình (Polymorphism):** Cho phép các đối tượng khác nhau phản ứng khác nhau với cùng một thông điệp (sử dụng `virtual function` hoặc nạp chồng hàm / toán tử).\n"
             "4. **Trừu tượng hóa (Abstraction):** Chỉ hiển thị các tính năng quan trọng ra bên ngoài và ẩn đi các chi tiết cài đặt phức tạp (thông qua lớp trừu tượng `abstract class` chứa hàm thuần ảo `= 0`).\n\n"
-            "#### 💻 Ví dụ minh họa thực tế:\n"
+            "#### Ví dụ minh họa thực tế:\n"
             "```cpp\n"
             "#include <iostream>\n"
             "#include <string>\n"
@@ -939,21 +939,21 @@ CPP_KNOWLEDGE_BASE = [
             "    return 0;\n"
             "}\n"
             "```\n\n"
-            "💡 **Mẹo:** Trong C++, hãy luôn khai báo `virtual ~Base()` cho lớp cha để tránh rò rỉ bộ nhớ khi giải phóng đối tượng đa hình!"
+            "**Mẹo:** Trong C++, hãy luôn khai báo `virtual ~Base()` cho lớp cha để tránh rò rỉ bộ nhớ khi giải phóng đối tượng đa hình!"
         )
     },
     {
         "keywords": ["struct", "class", "so sánh struct và class", "khác nhau struct và class", "struct khác class"],
         "title": "Sự khác biệt giữa Struct và Class trong C++",
         "reply": (
-            "### ⚖️ Sự khác biệt giữa `struct` và `class` trong C++\n\n"
+            "### Sự khác biệt giữa `struct` và `class` trong C++\n\n"
             "Trong C++, `struct` và `class` gần như có tính năng tương đương nhau (cả hai đều có thể có hàm thành viên, constructor, kế thừa, đa hình). Tuy nhiên, có **hai điểm khác biệt cốt lõi**:\n\n"
             "| Tiêu chí | `struct` | `class` |\n"
             "| :--- | :--- | :--- |\n"
             "| **Quyền truy cập mặc định** | `public` | `private` |\n"
             "| **Kế thừa mặc định** | `public` | `private` |\n"
             "| **Mục đích thường dùng** | Nhóm các biến dữ liệu thuần túy (POD - Plain Old Data) | Xây dựng đối tượng hoàn chỉnh, bảo vệ dữ liệu với logic nghiệp vụ |\n\n"
-            "#### 💻 Ví dụ đối chiếu:\n"
+            "#### Ví dụ đối chiếu:\n"
             "```cpp\n"
             "struct Point {\n"
             "    int x, y; // Mặc định là public, truy cập trực tiếp p.x\n"
@@ -964,16 +964,16 @@ CPP_KNOWLEDGE_BASE = [
             "    void deposit(double amount) { balance += amount; }\n"
             "};\n"
             "```\n\n"
-            "💡 **Quy tắc vàng (Best Practice):** Nếu chỉ muốn lưu trữ dữ liệu thô (như tọa độ `Point`, kích thước `Size`, cấu hình `Config`), hãy dùng `struct`. Khi cần bảo vệ trạng thái nội bộ với logic đóng gói, hãy dùng `class`."
+            "**Quy tắc vàng (Best Practice):** Nếu chỉ muốn lưu trữ dữ liệu thô (như tọa độ `Point`, kích thước `Size`, cấu hình `Config`), hãy dùng `struct`. Khi cần bảo vệ trạng thái nội bộ với logic đóng gói, hãy dùng `class`."
         )
     },
     {
         "keywords": ["smart pointer", "con trỏ thông minh", "unique_ptr", "shared_ptr", "weak_ptr"],
         "title": "Con trỏ thông minh (Smart Pointers) trong C++",
         "reply": (
-            "### 🧠 Con trỏ thông minh (Smart Pointers) trong C++ Hiện Đại (C++11/14/17)\n\n"
+            "### Con trỏ thông minh (Smart Pointers) trong C++ Hiện Đại (C++11/14/17)\n\n"
             "Con trỏ thô thông thường (`int* ptr = new int;`) rất dễ gây ra **rò rỉ bộ nhớ (Memory Leak)** nếu bạn quên lệnh `delete`. Smart Pointer được sinh ra dựa trên nguyên lý **RAII (Resource Acquisition Is Initialization)**: Tự động giải phóng vùng nhớ khi con trỏ ra khỏi phạm vi hoạt động (`scope`).\n\n"
-            "#### 🏆 3 Loại Smart Pointers chính (`#include <memory>`):\n\n"
+            "#### 3 Loại Smart Pointers chính (`#include <memory>`):\n\n"
             "1. **`std::unique_ptr` (Sở hữu độc quyền):**\n"
             "   - Chỉ một con trỏ duy nhất sở hữu tài nguyên tại một thời điểm.\n"
             "   - Không thể sao chép (`copy`), chỉ có thể chuyển quyền sở hữu qua `std::move`.\n"
@@ -984,7 +984,7 @@ CPP_KNOWLEDGE_BASE = [
             "3. **`std::weak_ptr` (Tham chiếu yếu):**\n"
             "   - Quan sát một `shared_ptr` mà không làm tăng biến đếm tham chiếu.\n"
             "   - Dùng để phá vỡ vòng lặp tham chiếu vòng (Circular Reference) gây rò rỉ bộ nhớ.\n\n"
-            "#### 💻 Code mẫu trực quan:\n"
+            "#### Code mẫu trực quan:\n"
             "```cpp\n"
             "#include <iostream>\n"
             "#include <memory>\n"
@@ -1009,18 +1009,18 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["segmentation fault", "segfault", "core dumped", "lỗi bộ nhớ"],
         "title": "Nguyên nhân và Cách sửa lỗi Segmentation Fault trong C++",
         "reply": (
-            "### 💥 Lỗi Segmentation Fault (Segfault) trong C++ là gì?\n\n"
+            "### Lỗi Segmentation Fault (Segfault) trong C++ là gì?\n\n"
             "**Segmentation Fault** (viết tắt là Segfault) xảy ra khi chương trình cố gắng truy cập vào một **vùng bộ nhớ không hợp lệ** hoặc vùng nhớ mà hệ điều hành không cho phép chương trình đọc/ghi.\n\n"
-            "#### 🔍 5 Nguyên nhân phổ biến nhất:\n\n"
+            "#### 5 Nguyên nhân phổ biến nhất:\n\n"
             "1. **Truy cập con trỏ NULL hoặc con trỏ rác (`nullptr dereference`):**\n"
             "   ```cpp\n"
             "   int* p = nullptr;\n"
-            "   *p = 10; // ❌ Gây Segmentation Fault ngay lập tức!\n"
+            "   *p = 10; // Gây Segmentation Fault ngay lập tức!\n"
             "   ```\n"
             "2. **Truy cập mảng vượt quá chỉ số (Out of bounds):**\n"
             "   ```cpp\n"
             "   int arr[5];\n"
-            "   arr[100000] = 42; // ❌ Vượt quá giới hạn mảng\n"
+            "   arr[100000] = 42; // Vượt quá giới hạn mảng\n"
             "   ```\n"
             "3. **Tràn ngăn xếp (Stack Overflow) do đệ quy vô tận:**\n"
             "   - Hàm đệ quy thiếu điều kiện dừng (`base case`), khiến bộ nhớ stack cạn kiệt.\n"
@@ -1028,7 +1028,7 @@ CPP_KNOWLEDGE_BASE = [
             "   - Đã gọi `delete ptr;` nhưng vẫn tiếp tục dùng `*ptr` sau đó.\n"
             "5. **Buffer Overflow với chuỗi C-style:**\n"
             "   - Dùng lệnh `scanf(\"%s\", str)` hoặc `gets()` mà không giới hạn độ dài.\n\n"
-            "#### 🛠️ Cách khắc phục và phòng ngừa:\n"
+            "#### Cách khắc phục và phòng ngừa:\n"
             "- Luôn khởi tạo con trỏ: `int* ptr = nullptr;` và kiểm tra `if (ptr != nullptr)` trước khi dùng.\n"
             "- Dùng `std::vector` với hàm `.at(i)` thay vì `arr[i]` để có cơ chế kiểm tra giới hạn tự động.\n"
             "- Ưu tiên dùng con trỏ thông minh `std::unique_ptr` thay vì `new/delete` thủ công.\n"
@@ -1039,17 +1039,17 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["quicksort", "sắp xếp nhanh", "quick sort"],
         "title": "Thuật toán sắp xếp nhanh QuickSort trong C++",
         "reply": (
-            "### ⚡ Thuật toán Sắp xếp nhanh (QuickSort)\n\n"
+            "### Thuật toán Sắp xếp nhanh (QuickSort)\n\n"
             "**QuickSort** là thuật toán sắp xếp theo tư tưởng **Chia để trị (Divide and Conquer)** phổ biến và hiệu quả nhất trong thực tế. Bản thân hàm `std::sort` trong thư viện C++ cũng sử dụng biến thể của QuickSort (Introsort).\n\n"
-            "#### 🎯 Ý tưởng thuật toán:\n"
+            "#### Ý tưởng thuật toán:\n"
             "1. Chọn một phần tử làm **Chốt (Pivot)**.\n"
             "2. **Phân hoạch (Partition):** Đưa tất cả phần tử nhỏ hơn Pivot về bên trái, các phần tử lớn hơn Pivot về bên phải.\n"
             "3. Đệ quy sắp xếp hai nửa mảng bên trái và bên phải Pivot.\n\n"
-            "#### 📊 Độ phức tạp:\n"
+            "#### Độ phức tạp:\n"
             "- **Thời gian trung bình:** $O(N \\log N)$ — Cực nhanh trong thực tế.\n"
             "- **Trường hợp xấu nhất:** $O(N^2)$ (khi mảng đã sắp xếp và chọn pivot ở đầu/cuối).\n"
             "- **Không gian bộ nhớ:** $O(\\log N)$ (ngăn xếp đệ quy).\n\n"
-            "#### 💻 Cài đặt C++ hoàn chỉnh:\n"
+            "#### Cài đặt C++ hoàn chỉnh:\n"
             "```cpp\n"
             "#include <iostream>\n"
             "#include <vector>\n"
@@ -1088,9 +1088,9 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["số nguyên tố", "prime", "sàng nguyên tố", "kiểm tra số nguyên tố"],
         "title": "Kiểm tra và Tìm số nguyên tố trong C++",
         "reply": (
-            "### 🔢 Thuật toán Kiểm tra Số Nguyên Tố trong C++\n\n"
+            "### Thuật toán Kiểm tra Số Nguyên Tố trong C++\n\n"
             "**Số nguyên tố** là số tự nhiên lớn hơn 1 và chỉ chia hết cho 1 và chính nó ($2, 3, 5, 7, 11, 13, 17,...$).\n\n"
-            "#### ⚡ Thuật toán tối ưu $O(\\sqrt{N})$:\n"
+            "#### Thuật toán tối ưu $O(\\sqrt{N})$:\n"
             "Thay vì duyệt từ $2$ đến $N$, ta chỉ cần duyệt đến $\\sqrt{N}$ và kiểm tra bước nhảy $6k \\pm 1$ để loại bỏ toàn bộ số chẵn và bội số của 3.\n\n"
             "```cpp\n"
             "#include <iostream>\n"
@@ -1118,16 +1118,16 @@ CPP_KNOWLEDGE_BASE = [
             "    return 0;\n"
             "}\n"
             "```\n\n"
-            "💡 **Gợi ý khi tìm nguyên tố trong đoạn $[1, N]$ lớn:** Hãy dùng **Sàng Eratosthenes** với độ phức tạp $O(N \\log \\log N)$ để tìm cực nhanh hàng triệu số nguyên tố!"
+            "**Gợi ý khi tìm nguyên tố trong đoạn $[1, N]$ lớn:** Hãy dùng **Sàng Eratosthenes** với độ phức tạp $O(N \\log \\log N)$ để tìm cực nhanh hàng triệu số nguyên tố!"
         )
     },
     {
         "keywords": ["vector", "std::vector", "mảng động"],
         "title": "Cách sử dụng std::vector trong C++",
         "reply": (
-            "### 📦 Thư viện `std::vector` trong C++ STL\n\n"
+            "### Thư viện `std::vector` trong C++ STL\n\n"
             "`std::vector` là mảng động có khả năng **tự động co giãn kích thước** khi thêm hoặc bớt phần tử. Đây là cấu trúc dữ liệu được sử dụng nhiều nhất trong C++ hiện đại.\n\n"
-            "#### 🔑 Các thao tác thông dụng:\n"
+            "#### Các thao tác thông dụng:\n"
             "- Khai báo: `vector<int> v;` hoặc khởi tạo sẵn: `vector<int> v(10, 0);` (10 phần tử giá trị 0).\n"
             "- Thêm phần tử vào cuối: `v.push_back(x);` hoặc `v.emplace_back(x);` (tối ưu hơn).\n"
             "- Xóa phần tử cuối: `v.pop_back();`\n"
@@ -1158,7 +1158,7 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["con trỏ", "pointer", "địa chỉ", "tham chiếu", "reference"],
         "title": "Con trỏ và Tham chiếu trong C++",
         "reply": (
-            "### 🎯 Con trỏ (Pointer) và Tham chiếu (Reference) trong C++\n\n"
+            "### Con trỏ (Pointer) và Tham chiếu (Reference) trong C++\n\n"
             "#### 1. Con trỏ (Pointer):\n"
             "- Là một biến đặc biệt dùng để lưu **địa chỉ ô nhớ** của biến khác.\n"
             "- Khai báo: `int* ptr;`\n"
@@ -1194,7 +1194,7 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["map", "unordered_map", "bảng băm", "tra cứu"],
         "title": "Map và Unordered_map trong C++",
         "reply": (
-            "### 🗺️ So sánh `std::map` và `std::unordered_map` trong C++\n\n"
+            "### So sánh `std::map` và `std::unordered_map` trong C++\n\n"
             "Cả hai đều lưu dữ liệu theo cặp **Khóa - Giá trị (`Key - Value`)**, nhưng có cấu trúc và hiệu năng rất khác nhau:\n\n"
             "| Đặc tính | `std::map` | `std::unordered_map` |\n"
             "| :--- | :--- | :--- |\n"
@@ -1202,7 +1202,7 @@ CPP_KNOWLEDGE_BASE = [
             "| **Thứ tự các Key** | Luôn được sắp xếp tăng dần | Thứ tự ngẫu nhiên (không sắp xếp) |\n"
             "| **Độ phức tạp tra cứu/chèn** | $O(\\log N)$ | $O(1)$ trung bình |\n"
             "| **Thư viện include** | `#include <map>` | `#include <unordered_map>` |\n\n"
-            "#### 💻 Ví dụ đếm số lần xuất hiện của từ/số:\n"
+            "#### Ví dụ đếm số lần xuất hiện của từ/số:\n"
             "```cpp\n"
             "#include <iostream>\n"
             "#include <unordered_map>\n"
@@ -1224,9 +1224,9 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["fibonacci", "dãy fibonacci", "tính fibonacci"],
         "title": "Dãy số Fibonacci trong C++",
         "reply": (
-            "### 🌀 Dãy số Fibonacci trong C++\n\n"
+            "### Dãy số Fibonacci trong C++\n\n"
             "Dãy số Fibonacci có định nghĩa: $F_0 = 0, F_1 = 1$, và $F_n = F_{n-1} + F_{n-2}$ với mọi $n \\ge 2$.\n\n"
-            "#### ⚡ Cách tối ưu bằng Quy hoạch động $O(N)$ thời gian, $O(1)$ bộ nhớ:\n"
+            "#### Cách tối ưu bằng Quy hoạch động $O(N)$ thời gian, $O(1)$ bộ nhớ:\n"
             "```cpp\n"
             "#include <iostream>\n"
             "using namespace std;\n\n"
@@ -1247,14 +1247,14 @@ CPP_KNOWLEDGE_BASE = [
             "    return 0;\n"
             "}\n"
             "```\n\n"
-            "⚠️ **Lưu ý:** Không nên dùng đệ quy thuần túy `return fib(n-1) + fib(n-2)` vì độ phức tạp lên tới $O(2^N)$ sẽ gây tràn thời gian (Time Limit Exceeded) khi $N > 40$!"
+            "**Lưu ý:** Không nên dùng đệ quy thuần túy `return fib(n-1) + fib(n-2)` vì độ phức tạp lên tới $O(2^N)$ sẽ gây tràn thời gian (Time Limit Exceeded) khi $N > 40$!"
         )
     },
     {
         "keywords": ["bẫy lỗi", "pitfall", "lỗi thường gặp", "sai lầm"],
         "title": "Các bẫy lỗi kinh điển trong C++ và cách phòng ngừa",
         "reply": (
-            "### ⚠️ 5 Bẫy Lỗi Thường Gặp Nhất trong C++ và Cách Phòng Ngừa\n\n"
+            "### 5 Bẫy Lỗi Thường Gặp Nhất trong C++ và Cách Phòng Ngừa\n\n"
             "1. **Bỏ sót `cin.ignore()` khi đọc chuỗi sau số:**\n"
             "   - Khi nhập số qua `cin >> x`, ký tự xuống dòng `\\n` vẫn nằm trong bộ đệm. Nếu gọi `getline(cin, str)` ngay sau đó, chuỗi sẽ bị rỗng!\n"
             "   - *Cách khắc phục:* Thêm `cin.ignore(numeric_limits<streamsize>::max(), '\\n');` trước `getline`.\n\n"
@@ -1276,9 +1276,9 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["tìm kiếm nhị phân", "binary search", "chặt nhị phân"],
         "title": "Thuật toán Tìm kiếm Nhị phân (Binary Search)",
         "reply": (
-            "### 🔍 Thuật toán Tìm kiếm Nhị phân (Binary Search)\n\n"
+            "### Thuật toán Tìm kiếm Nhị phân (Binary Search)\n\n"
             "**Tìm kiếm nhị phân** là thuật toán tìm kiếm tối ưu với độ phức tạp **$O(\\log N)$**, áp dụng cho danh sách **đã được sắp xếp**.\n\n"
-            "#### 💡 Tư tưởng:\n"
+            "#### Tư tưởng:\n"
             "Mỗi bước so sánh phần tử cần tìm với phần tử ở giữa (`mid`). Nếu nhỏ hơn, loại bỏ nửa bên phải; nếu lớn hơn, loại bỏ nửa bên trái. Không gian tìm kiếm giảm đi 1 nửa sau mỗi bước.\n\n"
             "```cpp\n"
             "#include <iostream>\n"
@@ -1303,14 +1303,14 @@ CPP_KNOWLEDGE_BASE = [
             "    return 0;\n"
             "}\n"
             "```\n\n"
-            "💡 **Mẹo:** Trong C++, bạn có thể dùng sẵn `std::binary_search(begin, end, val)` hoặc `std::lower_bound(begin, end, val)`!"
+            "**Mẹo:** Trong C++, bạn có thể dùng sẵn `std::binary_search(begin, end, val)` hoặc `std::lower_bound(begin, end, val)`!"
         )
     },
     {
         "keywords": ["hai con trỏ", "two pointers", "cửa sổ trượt", "sliding window"],
         "title": "Kỹ thuật Hai con trỏ (Two Pointers) & Cửa sổ trượt",
         "reply": (
-            "### 🎯 Kỹ thuật Hai con trỏ (Two Pointers) & Cửa sổ trượt (Sliding Window)\n\n"
+            "### Kỹ thuật Hai con trỏ (Two Pointers) & Cửa sổ trượt (Sliding Window)\n\n"
             "Đây là 2 kỹ thuật kinh điển giúp giảm độ phức tạp thuật toán từ $O(N^2)$ xuống **$O(N)$** trong các bài toán mảng và chuỗi.\n\n"
             "#### 1. Hai con trỏ hai đầu (Opposite Direction):\n"
             "- Thường dùng cho bài toán mảng đã sắp xếp: Tìm cặp số có tổng bằng $S$ (Two Sum II), đảo ngược chuỗi, kiểm tra Palindrome.\n"
@@ -1333,14 +1333,14 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["quy hoạch động", "dynamic programming", "dp"],
         "title": "Phương pháp Quy hoạch động (Dynamic Programming)",
         "reply": (
-            "### 🧩 Phương pháp Quy hoạch động (Dynamic Programming - DP)\n\n"
+            "### Phương pháp Quy hoạch động (Dynamic Programming - DP)\n\n"
             "Quy hoạch động là kỹ thuật tối ưu hóa bài toán bằng cách chia bài toán lớn thành các **bài toán con gối nhau (Overlapping Subproblems)** và lưu lại kết quả (Memoization / Tabulation) để không phải tính lại.\n\n"
-            "#### 🌟 4 Bước tiếp cận chuẩn:\n"
+            "#### 4 Bước tiếp cận chuẩn:\n"
             "1. **Xác định trạng thái (State):** `dp[i]` có ý nghĩa gì?\n"
             "2. **Công thức truy hồi (Transition):** Tính `dp[i]` từ các trạng thái trước như thế nào?\n"
             "3. **Điều kiện cơ sở (Base Case):** `dp[0]` hoặc `dp[1]` có giá trị khởi đầu là bao nhiêu?\n"
             "4. **Thứ tự tính toán:** Tính từ dưới lên (Bottom-up) hay Đệ quy nhớ (Top-down)?\n\n"
-            "#### 💻 Ví dụ bài toán Leo cầu thang (Climbing Stairs):\n"
+            "#### Ví dụ bài toán Leo cầu thang (Climbing Stairs):\n"
             "*Mỗi bước có thể bước 1 hoặc 2 bậc. Có bao nhiêu cách lên đỉnh n bậc?*\n"
             "```cpp\n"
             "int climbStairs(int n) {\n"
@@ -1360,7 +1360,7 @@ CPP_KNOWLEDGE_BASE = [
         "keywords": ["c++20", "modern c++", "ranges", "concepts", "format"],
         "title": "Các tính năng mới nổi bật trong C++20",
         "reply": (
-            "### 🚀 Những tính năng đột phá trong C++20\n\n"
+            "### Những tính năng đột phá trong C++20\n\n"
             "C++20 là một trong những bản cập nhật lớn nhất trong lịch sử C++, mang lại trải nghiệm lập trình hiện đại và an toàn hơn bao giờ hết:\n\n"
             "1. **Concepts (`#include <concepts>`):**\n"
             "   - Cho phép đặt ràng buộc rõ ràng cho Template, giúp thông báo lỗi dễ hiểu thay vì hàng trăm dòng lỗi compiler phức tạp.\n"
@@ -1599,26 +1599,26 @@ def generate_heuristic_response(
         err_lower = compile_error.lower()
         explanation = []
         if "expected ';'" in err_lower:
-            explanation.append("⚠️ **Lỗi thiếu dấu chấm phẩy `;`:** Bạn đã quên dấu `;` kết thúc lệnh ở dòng phía trước vị trí báo lỗi.")
+            explanation.append("**Lỗi thiếu dấu chấm phẩy `;`:** Bạn đã quên dấu `;` kết thúc lệnh ở dòng phía trước vị trí báo lỗi.")
         elif "was not declared in this scope" in err_lower:
             var_match = re.search(r"'([^']+)' was not declared in this scope", compile_error)
             var_name = f"`{var_match.group(1)}`" if var_match else "biến hoặc hàm"
-            explanation.append(f"⚠️ **Lỗi chưa khai báo:** Định danh {var_name} chưa được khai báo trước khi sử dụng. Hãy kiểm tra xem bạn đã viết đúng chính tả chưa, hoặc đã thêm `#include <iostream>` và `using namespace std;` chưa.")
+            explanation.append(f"**Lỗi chưa khai báo:** Định danh {var_name} chưa được khai báo trước khi sử dụng. Hãy kiểm tra xem bạn đã viết đúng chính tả chưa, hoặc đã thêm `#include <iostream>` và `using namespace std;` chưa.")
         elif "undefined reference to `main'" in err_lower or "undefined reference to 'main'" in err_lower:
-            explanation.append("⚠️ **Thiếu hàm main:** Điểm bắt đầu của mọi chương trình C++ là `int main() { ... }`. Hãy bổ sung hàm `main` nhé.")
+            explanation.append("**Thiếu hàm main:** Điểm bắt đầu của mọi chương trình C++ là `int main() { ... }`. Hãy bổ sung hàm `main` nhé.")
         elif "expected '}'" in err_lower or "expected '{'" in err_lower:
-            explanation.append("⚠️ **Lỗi mở/đóng ngoặc:** Số lượng ngoặc nhọn `{` và `}` trong code của bạn đang không khớp nhau.")
+            explanation.append("**Lỗi mở/đóng ngoặc:** Số lượng ngoặc nhọn `{` và `}` trong code của bạn đang không khớp nhau.")
         elif "no match for 'operator<<'" in err_lower:
-            explanation.append("⚠️ **Nhầm lẫn toán tử xuất:** Lệnh `cout` phải đi cùng toán tử `<<`, còn `cin` đi cùng toán tử `>>`.")
+            explanation.append("**Nhầm lẫn toán tử xuất:** Lệnh `cout` phải đi cùng toán tử `<<`, còn `cin` đi cùng toán tử `>>`.")
         else:
-            explanation.append(f"⚠️ **Thông báo lỗi từ trình biên dịch g++:**\n```text\n{compile_error}\n```")
+            explanation.append(f"**Thông báo lỗi từ trình biên dịch g++:**\n```text\n{compile_error}\n```")
 
-        explanation.append("\n💡 **Gợi ý khắc phục:**\n1. Kiểm tra lại dòng lệnh được g++ chỉ định vị trí lỗi.\n2. Rà soát kiểu dữ liệu và thư viện `#include` tương ứng.\n3. Nhấn nút **'Chạy thử'** để biên dịch lại sau khi chỉnh sửa.")
+        explanation.append("\n**Gợi ý khắc phục:**\n1. Kiểm tra lại dòng lệnh được g++ chỉ định vị trí lỗi.\n2. Rà soát kiểu dữ liệu và thư viện `#include` tương ứng.\n3. Nhấn nút **'Chạy thử'** để biên dịch lại sau khi chỉnh sửa.")
         
         if persona == "professor":
-            explanation.append("\n🎓 *Lời khuyên từ Giáo sư: Hãy luôn bật cờ biên dịch `-Wall -Wextra` để phát hiện cảnh báo tiềm ẩn trước khi biến thành lỗi runtime.*")
+            explanation.append("\n*Lời khuyên từ Giáo sư: Hãy luôn bật cờ biên dịch `-Wall -Wextra` để phát hiện cảnh báo tiềm ẩn trước khi biến thành lỗi runtime.*")
         elif persona == "interviewer":
-            explanation.append("\n💼 *Góc nhìn phỏng vấn: Khi gặp lỗi cú pháp trong phỏng vấn trực tiếp, hãy bình tĩnh đọc kỹ dòng báo lỗi của trình biên dịch và giải thích hướng sửa cho giám khảo.*")
+            explanation.append("\n*Góc nhìn phỏng vấn: Khi gặp lỗi cú pháp trong phỏng vấn trực tiếp, hãy bình tĩnh đọc kỹ dòng báo lỗi của trình biên dịch và giải thích hướng sửa cho giám khảo.*")
 
         return {
             "reply": "\n\n".join(explanation),
@@ -1632,20 +1632,20 @@ def generate_heuristic_response(
         if run_res["success"]:
             quality = analyze_code_quality(code)
             reply = (
-                f"{name_prefix}### ✅ Đánh giá Mã Nguồn C++ của bạn\n\n"
+                f"{name_prefix}### Đánh giá Mã Nguồn C++ của bạn\n\n"
                 f"- **Tình trạng biên dịch:** Thành công 100% với g++ 13.2.0.\n"
                 f"- **Thời gian thực thi:** {run_res.get('execution_time_ms', 0)}ms.\n"
                 f"- **Độ phức tạp ước tính:** {quality['timeComplexity']}.\n"
                 f"- **Mức độ Clean Code:** {quality['cleanCodeScore']}/100.\n\n"
-                f"#### 🌟 Điểm nổi bật:\n"
+                f"#### Điểm nổi bật:\n"
                 f"- Cấu trúc chương trình hợp lệ, không có lỗi rò rỉ bộ nhớ nghiêm trọng.\n"
                 f"- Đầu ra mẫu thực thi: `{run_res.get('output', '').strip() or '[Chương trình kết thúc thành công với mã 0]'}`.\n\n"
             )
             if persona == "interviewer":
-                reply += "💼 *Nhận xét Phỏng vấn:* Thuật toán chạy mượt. Hãy chuẩn bị câu trả lời về trường hợp biên (Edge cases như mảng rỗng, giá trị âm hoặc tràn số `INT_MAX`)!\n\n"
+                reply += "*Nhận xét Phỏng vấn:* Thuật toán chạy mượt. Hãy chuẩn bị câu trả lời về trường hợp biên (Edge cases như mảng rỗng, giá trị âm hoặc tràn số `INT_MAX`)!\n\n"
             elif persona == "professor":
-                reply += "🎓 *Nhận xét Học thuật:* Phong cách code tương đối chuẩn. Chú ý giữ thói quen giải phóng tài nguyên và đặt tên biến có ngữ nghĩa rõ ràng.\n\n"
-            reply += "💡 Bạn có thể tự tin nhấn nút **'AI Chấm & Đánh giá'** để nộp bài kiểm thử tự động nhé!"
+                reply += "*Nhận xét Học thuật:* Phong cách code tương đối chuẩn. Chú ý giữ thói quen giải phóng tài nguyên và đặt tên biến có ngữ nghĩa rõ ràng.\n\n"
+            reply += "Bạn có thể tự tin nhấn nút **'AI Chấm & Đánh giá'** để nộp bài kiểm thử tự động nhé!"
             return {"reply": reply, "has_error": False, "status": "code_review"}
 
     # 3. Yêu cầu gợi ý làm bài tập hiện tại
@@ -1660,13 +1660,13 @@ def generate_heuristic_response(
 
         return {
             "reply": (
-                f"{name_prefix}### 💡 Gợi ý tư duy bài học: {lesson_title} ({lesson_chap})\n\n"
+                f"{name_prefix}### Gợi ý tư duy bài học: {lesson_title} ({lesson_chap})\n\n"
                 f"{ex_info}\n"
-                f"#### 🎯 Các bước tư duy giải quyết:\n"
+                f"#### Các bước tư duy giải quyết:\n"
                 f"1. **Phân tích yêu cầu:** Đọc kỹ định dạng đầu vào (Input) và đầu ra (Output). Chú ý từng ký tự dấu cách và ký tự xuống dòng (`endl`).\n"
                 f"2. **Xác định kiểu dữ liệu:** Sử dụng `int` cho số nguyên, `double` cho số thực, `string` cho chuỗi văn bản, `vector` nếu cần lưu mảng kích thước động.\n"
                 f"3. **Kiểm tra biên (Edge Cases):** Thử nghiệm với các trường hợp số âm, số 0, hoặc giá trị lớn nhất/nhỏ nhất trước khi nộp bài.\n\n"
-                f"Nếu bạn đang gặp lỗi ở dòng code nào, hãy nhấn nút 📎 để đính kèm code vào khung chat nhé!"
+                f"Nếu bạn đang gặp lỗi ở dòng code nào, hãy nhấn nút để đính kèm code vào khung chat nhé!"
             ),
             "has_error": False,
             "status": "hint"
@@ -1677,8 +1677,8 @@ def generate_heuristic_response(
     if any(msg_lower == g or msg_lower.startswith(g + " ") for g in greetings):
         return {
             "reply": (
-                f"👋 {name_prefix}Chào bạn! Rất vui được đồng hành cùng bạn học lập trình C++!\n\n"
-                f"Mình có thể giúp bạn giải đáp lý thuyết, gợi ý thuật toán, phân tích lỗi code (nhấn 📎) hoặc viết code mẫu. Bạn đang tìm hiểu phần nào trong bài học?"
+                f"{name_prefix}Chào bạn! Rất vui được đồng hành cùng bạn học lập trình C++!\n\n"
+                f"Mình có thể giúp bạn giải đáp lý thuyết, gợi ý thuật toán, phân tích lỗi code (nhấn ) hoặc viết code mẫu. Bạn đang tìm hiểu phần nào trong bài học?"
             ),
             "has_error": False,
             "status": "greeting"
@@ -1715,7 +1715,7 @@ def generate_heuristic_response(
 
             return {
                 "reply": (
-                    f"🔢 **Kết quả:** `{n1_display} {op} {n2_display} = {res_display}`\n\n"
+                    f"**Kết quả:** `{n1_display} {op} {n2_display} = {res_display}`\n\n"
                     f"Trong C++, bạn có thể tính và in kết quả này như sau:\n"
                     f"```cpp\n"
                     f"#include <iostream>\n"
@@ -1741,10 +1741,10 @@ def generate_heuristic_response(
         if is_explicit or score >= 50:
             doc = top_vnoi
             reply_parts = [
-                f"### 📖 {doc.get('title', 'Tài liệu Chuyên sâu VNOI Wiki')}\n",
-                f"🏷️ **Chuyên mục:** `{doc.get('category', '').upper()}` | ✍️ **Tác giả / Biên soạn:** {doc.get('author') or 'Cộng đồng VNOI'}",
-                f"🔗 **Tài liệu gốc chính thức:** [VNOI Wiki GitHub Repository]({doc.get('source_url')})\n",
-                f"#### 💡 Tóm lược bản chất học thuật:\n{doc.get('summary')}\n"
+                f"### {doc.get('title', 'Tài liệu Chuyên sâu VNOI Wiki')}\n",
+                f"**Chuyên mục:** `{doc.get('category', '').upper()}` | **Tác giả / Biên soạn:** {doc.get('author') or 'Cộng đồng VNOI'}",
+                f"**Tài liệu gốc chính thức:** [VNOI Wiki GitHub Repository]({doc.get('source_url')})\n",
+                f"#### Tóm lược bản chất học thuật:\n{doc.get('summary')}\n"
             ]
 
             content_body = doc.get("content", "")
@@ -1755,17 +1755,17 @@ def generate_heuristic_response(
             if len(paragraphs) > 1:
                 key_text = "\n\n".join(paragraphs[1:3])[:900]
                 if key_text:
-                    reply_parts.append(f"#### 🔍 Trích đoạn phân tích chuyên sâu:\n{key_text}\n")
+                    reply_parts.append(f"#### Trích đoạn phân tích chuyên sâu:\n{key_text}\n")
 
             if doc.get("code_sample"):
-                reply_parts.append(f"#### 💻 Code mẫu minh họa trích từ bài viết:\n```cpp\n{doc.get('code_sample')[:1000]}\n```\n")
+                reply_parts.append(f"#### Code mẫu minh họa trích từ bài viết:\n```cpp\n{doc.get('code_sample')[:1000]}\n```\n")
 
             if persona == "interviewer":
-                reply_parts.append("💼 *FAANG Interviewer Tip: Đây là chủ đề thuật toán trọng tâm trong các kỳ phỏng vấn Big Tech. Đừng chỉ học thuộc code, hãy nắm vững chứng minh tính đúng và phân tích Big-O như tác giả bài viết!*")
+                reply_parts.append("*FAANG Interviewer Tip: Đây là chủ đề thuật toán trọng tâm trong các kỳ phỏng vấn Big Tech. Đừng chỉ học thuộc code, hãy nắm vững chứng minh tính đúng và phân tích Big-O như tác giả bài viết!*")
             elif persona == "professor":
-                reply_parts.append("🎓 *Academic Recommendation: Khuyến khích đọc kỹ tài liệu gốc từ VNOI Wiki để rèn luyện tư duy toán học và cấu trúc dữ liệu chuẩn mực.*")
+                reply_parts.append("*Academic Recommendation: Khuyến khích đọc kỹ tài liệu gốc từ VNOI Wiki để rèn luyện tư duy toán học và cấu trúc dữ liệu chuẩn mực.*")
             else:
-                reply_parts.append("💡 *Gợi ý tự học: Bạn có thể nhấp vào link nguồn bên trên để đọc trọn vẹn toàn bộ bài viết và các bài tập luyện tập thực chiến trên VNOJ!*")
+                reply_parts.append("*Gợi ý tự học: Bạn có thể nhấp vào link nguồn bên trên để đọc trọn vẹn toàn bộ bài viết và các bài tập luyện tập thực chiến trên VNOJ!*")
 
             return {
                 "reply": (f"{name_prefix}\n\n" if name_prefix else "") + "\n".join(reply_parts),
@@ -1796,21 +1796,21 @@ def generate_heuristic_response(
     if best_topic:
         topic = best_topic
         reply_parts = [
-            f"### 📚 {topic.get('title', 'Chuyên đề C++')}\n",
+            f"### {topic.get('title', 'Chuyên đề C++')}\n",
             f"{topic.get('summary', '')}\n",
-            f"#### 🔍 Bản chất & Giải thích chi tiết:\n{topic.get('explanation', '')}\n"
+            f"#### Bản chất & Giải thích chi tiết:\n{topic.get('explanation', '')}\n"
         ]
         if topic.get("common_mistakes"):
-            reply_parts.append(f"#### ⚠️ Cạm bẫy thường gặp (Common Pitfalls):\n{topic.get('common_mistakes')}\n")
+            reply_parts.append(f"#### Cạm bẫy thường gặp (Common Pitfalls):\n{topic.get('common_mistakes')}\n")
         if topic.get("best_practices"):
-            reply_parts.append(f"#### ✨ Chuẩn mực tối ưu (Best Practices):\n{topic.get('best_practices')}\n")
+            reply_parts.append(f"#### Chuẩn mực tối ưu (Best Practices):\n{topic.get('best_practices')}\n")
         if topic.get("code_example"):
-            reply_parts.append(f"#### 💻 Code mẫu minh họa:\n```cpp\n{topic.get('code_example')}\n```\n")
+            reply_parts.append(f"#### Code mẫu minh họa:\n```cpp\n{topic.get('code_example')}\n```\n")
 
         if persona == "interviewer":
-            reply_parts.append("💼 *FAANG Tip: Khi được hỏi về chủ đề này trong phỏng vấn, hãy chủ động nêu ưu/nhược điểm và độ phức tạp thời gian O(N) trước khi viết code!*")
+            reply_parts.append("*FAANG Tip: Khi được hỏi về chủ đề này trong phỏng vấn, hãy chủ động nêu ưu/nhược điểm và độ phức tạp thời gian O(N) trước khi viết code!*")
         elif persona == "professor":
-            reply_parts.append("🎓 *Academic Note: Luôn đối chiếu với chuẩn C++ Core Guidelines để viết mã an toàn và tránh Undefined Behavior.*")
+            reply_parts.append("*Academic Note: Luôn đối chiếu với chuẩn C++ Core Guidelines để viết mã an toàn và tránh Undefined Behavior.*")
 
         return {
             "reply": (f"{name_prefix}\n\n" if name_prefix else "") + "\n".join(reply_parts),
@@ -1824,9 +1824,9 @@ def generate_heuristic_response(
             if kw in msg_lower:
                 base_reply = item["reply"]
                 if persona == "interviewer":
-                    base_reply += "\n\n💼 *FAANG Tip: Khi được hỏi về chủ đề này trong phỏng vấn, hãy chủ động nêu ưu/nhược điểm và độ phức tạp thời gian $O(N)$ trước khi viết code!*"
+                    base_reply += "\n\n*FAANG Tip: Khi được hỏi về chủ đề này trong phỏng vấn, hãy chủ động nêu ưu/nhược điểm và độ phức tạp thời gian $O(N)$ trước khi viết code!*"
                 elif persona == "professor":
-                    base_reply += "\n\n🎓 *Academic Note: Luôn đối chiếu với chuẩn C++ Core Guidelines để viết mã an toàn và tránh Undefined Behavior.*"
+                    base_reply += "\n\n*Academic Note: Luôn đối chiếu với chuẩn C++ Core Guidelines để viết mã an toàn và tránh Undefined Behavior.*"
                 return {
                     "reply": (f"{name_prefix}\n\n" if name_prefix else "") + base_reply,
                     "has_error": False,
@@ -1840,22 +1840,22 @@ def generate_heuristic_response(
             l = db_hit["lesson"]
             exs = db_hit["exercises"]
             res_parts = [
-                f"### 📖 {l.get('title')} ({l.get('chapter')})\n",
-                f"- **Độ khó:** `{l.get('level', 'Cơ bản')}` | ⏱️ **Thời lượng:** `{l.get('duration', '20 phút')}`\n",
-                f"#### 💡 Tóm tắt nội dung bài học:\n{l.get('description', '')}\n"
+                f"### {l.get('title')} ({l.get('chapter')})\n",
+                f"- **Độ khó:** `{l.get('level', 'Cơ bản')}` | ⏱**Thời lượng:** `{l.get('duration', '20 phút')}`\n",
+                f"#### Tóm tắt nội dung bài học:\n{l.get('description', '')}\n"
             ]
             if exs:
-                res_parts.append("#### 📝 Danh sách bài tập thực hành trong chuyên đề này:")
+                res_parts.append("#### Danh sách bài tập thực hành trong chuyên đề này:")
                 for ex in exs:
                     res_parts.append(f"- **{ex.get('title')}** ({ex.get('level')}, {ex.get('points', 100)} điểm): {ex.get('description', '')[:100]}...")
                 res_parts.append("")
             if l.get('starter_code'):
-                res_parts.append(f"#### 💻 Code khởi đầu mẫu:\n```cpp\n{l.get('starter_code')}\n```\n")
+                res_parts.append(f"#### Code khởi đầu mẫu:\n```cpp\n{l.get('starter_code')}\n```\n")
 
             if persona == "interviewer":
-                res_parts.append("💼 *Góc nhìn FAANG: Hãy hoàn thành cả 3 bài tập từ Cơ bản đến Thử thách để rèn luyện kỹ năng giải quyết vấn đề dưới áp lực thời gian!*")
+                res_parts.append("*Góc nhìn FAANG: Hãy hoàn thành cả 3 bài tập từ Cơ bản đến Thử thách để rèn luyện kỹ năng giải quyết vấn đề dưới áp lực thời gian!*")
             elif persona == "professor":
-                res_parts.append("🎓 *Khuyến nghị Học thuật: Nắm chắc lý thuyết và tự tay gõ code ví dụ trước khi chuyển sang phần bài tập thực hành.*")
+                res_parts.append("*Khuyến nghị Học thuật: Nắm chắc lý thuyết và tự tay gõ code ví dụ trước khi chuyển sang phần bài tập thực hành.*")
 
             return {
                 "reply": (f"{name_prefix}\n\n" if name_prefix else "") + "\n".join(res_parts),
@@ -1868,7 +1868,7 @@ def generate_heuristic_response(
     if user_context:
         comp = user_context.get("completed_lessons", 0)
         streak = user_context.get("current_streak", 0)
-        context_note = f"Bạn đang duy trì chuỗi học tập **{streak} ngày** và đã hoàn thành **{comp}/20 chuyên đề** C++! 🎉\n\n"
+        context_note = f"Bạn đang duy trì chuỗi học tập **{streak} ngày** và đã hoàn thành **{comp}/20 chuyên đề** C++! \n\n"
 
     role_desc = "Gia sư kiên nhẫn & Người bạn đồng hành"
     if persona == "interviewer":
@@ -1878,13 +1878,13 @@ def generate_heuristic_response(
 
     return {
         "reply": (
-            f"👋 {name_prefix}Mình là **CodeLearn AI** (Chế độ: *{role_desc}*).\n\n"
+            f"{name_prefix}Mình là **CodeLearn AI** (Chế độ: *{role_desc}*).\n\n"
             f"{context_note}"
             f"Bạn có thể hỏi mình bất kỳ điều gì như trên ChatGPT:\n\n"
-            f"- 🧠 **Lý thuyết & Khái niệm:** *OOP là gì?*, *Con trỏ thông minh unique_ptr vs shared_ptr?*, *Struct khác Class ở đâu?*, *Bẫy lỗi cin.ignore?*\n"
-            f"- 🛠️ **Gỡ lỗi (Debug):** *Tại sao bị Segmentation fault?*, *Sửa lỗi undefined reference to main*\n"
-            f"- 🚀 **Thuật toán:** *Thuật toán QuickSort*, *Tìm kiếm nhị phân*, *Kỹ thuật Hai con trỏ*, *Quy hoạch động*\n"
-            f"- 📝 **Đánh giá code:** Nhấn nút 📎 để đính kèm code trong editor, mình sẽ biên dịch và review chất lượng code cho bạn!\n\n"
+            f"- **Lý thuyết & Khái niệm:** *OOP là gì?*, *Con trỏ thông minh unique_ptr vs shared_ptr?*, *Struct khác Class ở đâu?*, *Bẫy lỗi cin.ignore?*\n"
+            f"- **Gỡ lỗi (Debug):** *Tại sao bị Segmentation fault?*, *Sửa lỗi undefined reference to main*\n"
+            f"- **Thuật toán:** *Thuật toán QuickSort*, *Tìm kiếm nhị phân*, *Kỹ thuật Hai con trỏ*, *Quy hoạch động*\n"
+            f"- **Đánh giá code:** Nhấn nút để đính kèm code trong editor, mình sẽ biên dịch và review chất lượng code cho bạn!\n\n"
             f"Hôm nay bạn cần mình hỗ trợ chuyên đề nào?"
         ),
         "has_error": False,
@@ -1974,6 +1974,7 @@ def get_ai_mentor_reply(
             if compile_error:
                 prompt_parts.append(f"Lỗi biên dịch thực tế từ trình biên dịch g++:\n```text\n{compile_error}\n```")
 
+        prompt_parts.append("Lưu ý trình bày: Trả lời bằng tiếng Việt rõ ràng, thân thiện, KHÔNG sử dụng emoji hay icon trang trí.")
         prompt_parts.append(f"Câu hỏi của học viên: {message}")
         full_prompt = "\n\n".join(prompt_parts)
 
@@ -1984,8 +1985,9 @@ def get_ai_mentor_reply(
             llm_reply = query_openai_or_groq_api(provider, full_prompt, api_key, history=history)
 
         if llm_reply and len(llm_reply.strip()) > 10:
+            cleaned_llm = re.sub(r'[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+\s*', '', llm_reply).strip()
             return {
-                "reply": llm_reply.strip(),
+                "reply": cleaned_llm,
                 "has_error": bool(compile_error),
                 "error_detail": compile_error,
                 "status": f"llm_{provider}"
