@@ -12973,8 +12973,13 @@ body.dark-theme .btn-focus-mode:hover {
     background-image: none !important;
 }
 
-a:hover,
-.nav-link.active {
+.nav-link.active,
+.nav-link.active:hover {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+.nav-link:not(.active):hover {
     color: var(--primary);
 }
 
