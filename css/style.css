@@ -89,23 +89,23 @@ ol {
    ========================================================= */
 
 :root {
-    /* Dreamy Pastel Lavender & Starry Lilac Theme */
-    --primary: #7364f2;
-    --primary-dark: #5d4de4;
-    --primary-light: #f2f0fe;
-    --primary-gradient: linear-gradient(135deg, #8b7cf8 0%, #6351e8 100%);
-    --primary-glow: rgba(115, 100, 242, 0.35);
+    /* Unified Single-Color Theme (Primary Indigo #5b4ee6) */
+    --primary: #5b4ee6;
+    --primary-dark: #4838d4;
+    --primary-light: #eef0ff;
+    --primary-gradient: #5b4ee6;
+    --primary-glow: rgba(91, 78, 230, 0.25);
 
-    --secondary: #b3a8f8;
-    --secondary-dark: #9688f2;
-    --secondary-light: #f8f6fe;
-    --secondary-gradient: linear-gradient(135deg, #cfc6fd 0%, #9e91f5 100%);
+    --secondary: #5b4ee6;
+    --secondary-dark: #4838d4;
+    --secondary-light: #f4f5ff;
+    --secondary-gradient: #5b4ee6;
 
-    --accent-orchid: #cb8ef8;
-    --accent-orchid-light: #faf4ff;
+    --accent-orchid: #5b4ee6;
+    --accent-orchid-light: #eef0ff;
 
-    --accent-emerald: #7364f2;
-    --accent-emerald-light: #f2f0fe;
+    --accent-emerald: #5b4ee6;
+    --accent-emerald-light: #eef0ff;
 
     --success: #10b981;
     --success-light: #ecfdf5;
@@ -114,21 +114,21 @@ ol {
     --danger: #ef4444;
     --danger-light: #fef2f2;
 
-    --text: #19162e;
-    --text-secondary: #58537a;
-    --text-light: #8a84a6;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-light: #64748b;
 
-    --background: #f8f7fd;
-    --background-alt: #eeeaf8;
+    --background: #f8fafc;
+    --background-alt: #f1f5f9;
     --white: #ffffff;
 
-    --border: #ded7f6;
-    --border-light: #ebe6f8;
-    --border-focus: #7364f2;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+    --border-focus: #5b4ee6;
 
-    --card-shadow: 0 6px 20px -3px rgba(115, 100, 242, 0.08), 0 2px 6px -1px rgba(25, 22, 46, 0.03);
-    --card-shadow-hover: 0 16px 36px -4px rgba(115, 100, 242, 0.2), 0 4px 12px rgba(25, 22, 46, 0.04);
-    --card-shadow-elevated: 0 24px 48px -6px rgba(115, 100, 242, 0.22);
+    --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --card-shadow-hover: 0 10px 24px rgba(91, 78, 230, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --card-shadow-elevated: 0 16px 36px rgba(91, 78, 230, 0.14);
 
     --radius-sm: 8px;
     --radius-md: 10px;
@@ -10553,13 +10553,16 @@ body.dark-theme .curriculum-overview-header p {
     overflow: hidden;
 }
 
-.curriculum-chapter-box[data-accent="indigo"] { --chap-accent: #6366f1; --chap-accent-soft: rgba(99, 102, 241, 0.14); }
-.curriculum-chapter-box[data-accent="cyan"] { --chap-accent: #06b6d4; --chap-accent-soft: rgba(6, 182, 212, 0.14); }
-.curriculum-chapter-box[data-accent="emerald"] { --chap-accent: #10b981; --chap-accent-soft: rgba(16, 185, 129, 0.14); }
-.curriculum-chapter-box[data-accent="amber"] { --chap-accent: #f59e0b; --chap-accent-soft: rgba(245, 158, 11, 0.14); }
-.curriculum-chapter-box[data-accent="violet"] { --chap-accent: #8b5cf6; --chap-accent-soft: rgba(139, 92, 246, 0.14); }
-.curriculum-chapter-box[data-accent="rose"] { --chap-accent: #f43f5e; --chap-accent-soft: rgba(244, 63, 94, 0.14); }
-.curriculum-chapter-box[data-accent="fuchsia"] { --chap-accent: #d946ef; --chap-accent-soft: rgba(217, 70, 239, 0.14); }
+.curriculum-chapter-box[data-accent="indigo"],
+.curriculum-chapter-box[data-accent="cyan"],
+.curriculum-chapter-box[data-accent="emerald"],
+.curriculum-chapter-box[data-accent="amber"],
+.curriculum-chapter-box[data-accent="violet"],
+.curriculum-chapter-box[data-accent="rose"],
+.curriculum-chapter-box[data-accent="fuchsia"] {
+    --chap-accent: var(--primary);
+    --chap-accent-soft: rgba(91, 78, 230, 0.1);
+}
 
 .curriculum-chapter-box:hover {
     transform: translateY(-5px);
@@ -10745,13 +10748,15 @@ body.dark-theme .curr-chap-go {
     scroll-margin-top: 90px;
 }
 
-.chapter-group-section[data-accent="indigo"] { --sec-accent: #6366f1; }
-.chapter-group-section[data-accent="cyan"] { --sec-accent: #06b6d4; }
-.chapter-group-section[data-accent="emerald"] { --sec-accent: #10b981; }
-.chapter-group-section[data-accent="amber"] { --sec-accent: #f59e0b; }
-.chapter-group-section[data-accent="violet"] { --sec-accent: #8b5cf6; }
-.chapter-group-section[data-accent="rose"] { --sec-accent: #f43f5e; }
-.chapter-group-section[data-accent="fuchsia"] { --sec-accent: #d946ef; }
+.chapter-group-section[data-accent="indigo"],
+.chapter-group-section[data-accent="cyan"],
+.chapter-group-section[data-accent="emerald"],
+.chapter-group-section[data-accent="amber"],
+.chapter-group-section[data-accent="violet"],
+.chapter-group-section[data-accent="rose"],
+.chapter-group-section[data-accent="fuchsia"] {
+    --sec-accent: var(--primary);
+}
 
 html.dark-theme .chapter-group-section,
 body.dark-theme .chapter-group-section {
@@ -10984,12 +10989,12 @@ body.dark-theme .chapter-start-btn {
     border-left: 4px solid #6366f1 !important;
 }
 
-.lesson-list-card[data-accent="cyan"] { border-left-color: #06b6d4 !important; }
-.lesson-list-card[data-accent="emerald"] { border-left-color: #10b981 !important; }
-.lesson-list-card[data-accent="amber"] { border-left-color: #f59e0b !important; }
-.lesson-list-card[data-accent="violet"] { border-left-color: #8b5cf6 !important; }
-.lesson-list-card[data-accent="rose"] { border-left-color: #f43f5e !important; }
-.lesson-list-card[data-accent="fuchsia"] { border-left-color: #d946ef !important; }
+.lesson-list-card[data-accent="cyan"],
+.lesson-list-card[data-accent="emerald"],
+.lesson-list-card[data-accent="amber"],
+.lesson-list-card[data-accent="violet"],
+.lesson-list-card[data-accent="rose"],
+.lesson-list-card[data-accent="fuchsia"] { border-left-color: var(--primary) !important; }
 
 html.dark-theme .lesson-list-card,
 body.dark-theme .lesson-list-card {
@@ -11323,13 +11328,16 @@ body.dark-theme .feature-tag-pill {
     transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s ease;
 }
 
-.home-chap-card[data-accent="indigo"] { --h-chap-accent: #6366f1; --h-chap-soft: rgba(99, 102, 241, 0.14); }
-.home-chap-card[data-accent="cyan"] { --h-chap-accent: #06b6d4; --h-chap-soft: rgba(6, 182, 212, 0.14); }
-.home-chap-card[data-accent="emerald"] { --h-chap-accent: #10b981; --h-chap-soft: rgba(16, 185, 129, 0.14); }
-.home-chap-card[data-accent="amber"] { --h-chap-accent: #f59e0b; --h-chap-soft: rgba(245, 158, 11, 0.14); }
-.home-chap-card[data-accent="violet"] { --h-chap-accent: #8b5cf6; --h-chap-soft: rgba(139, 92, 246, 0.14); }
-.home-chap-card[data-accent="rose"] { --h-chap-accent: #f43f5e; --h-chap-soft: rgba(244, 63, 94, 0.14); }
-.home-chap-card[data-accent="fuchsia"] { --h-chap-accent: #d946ef; --h-chap-soft: rgba(217, 70, 239, 0.14); }
+.home-chap-card[data-accent="indigo"],
+.home-chap-card[data-accent="cyan"],
+.home-chap-card[data-accent="emerald"],
+.home-chap-card[data-accent="amber"],
+.home-chap-card[data-accent="violet"],
+.home-chap-card[data-accent="rose"],
+.home-chap-card[data-accent="fuchsia"] {
+    --h-chap-accent: var(--primary);
+    --h-chap-soft: rgba(91, 78, 230, 0.1);
+}
 
 .home-chap-card:hover {
     transform: translateY(-6px);
@@ -11708,13 +11716,16 @@ body.dark-theme .p-stat-icon {
     transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
 }
 
-.p-chapter-card[data-accent="indigo"] { --p-chap-color: #6366f1; --p-chap-soft: rgba(99, 102, 241, 0.14); }
-.p-chapter-card[data-accent="cyan"] { --p-chap-color: #06b6d4; --p-chap-soft: rgba(6, 182, 212, 0.14); }
-.p-chapter-card[data-accent="emerald"] { --p-chap-color: #10b981; --p-chap-soft: rgba(16, 185, 129, 0.14); }
-.p-chapter-card[data-accent="amber"] { --p-chap-color: #f59e0b; --p-chap-soft: rgba(245, 158, 11, 0.14); }
-.p-chapter-card[data-accent="violet"] { --p-chap-color: #8b5cf6; --p-chap-soft: rgba(139, 92, 246, 0.14); }
-.p-chapter-card[data-accent="rose"] { --p-chap-color: #f43f5e; --p-chap-soft: rgba(244, 63, 94, 0.14); }
-.p-chapter-card[data-accent="fuchsia"] { --p-chap-color: #d946ef; --p-chap-soft: rgba(217, 70, 239, 0.14); }
+.p-chapter-card[data-accent="indigo"],
+.p-chapter-card[data-accent="cyan"],
+.p-chapter-card[data-accent="emerald"],
+.p-chapter-card[data-accent="amber"],
+.p-chapter-card[data-accent="violet"],
+.p-chapter-card[data-accent="rose"],
+.p-chapter-card[data-accent="fuchsia"] {
+    --p-chap-color: var(--primary);
+    --p-chap-soft: rgba(91, 78, 230, 0.1);
+}
 
 .p-chapter-card:hover {
     transform: translateY(-5px);
@@ -12891,6 +12902,80 @@ body.dark-theme .btn-focus-mode:hover {
 
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(148, 163, 184, 0.65);
+}
+
+/* =========================================================
+   UNIFIED SINGLE-COLOR THEME OVERRIDES (#5b4ee6)
+   ========================================================= */
+.home-hero,
+.home-hero-upgraded,
+.lessons-hero-upgraded,
+.profile-hero,
+.profile-hero-upgraded {
+    background: #1e1b4b !important;
+    background-image: none !important;
+}
+
+.lessons-hero-gradient-text {
+    background: none !important;
+    -webkit-text-fill-color: #a5b4fc !important;
+    color: #a5b4fc !important;
+}
+
+.btn-primary,
+.lessons-hero-primary-btn,
+.btn-quick-expand-chapters,
+.admin-tab-btn.active,
+.chapter-pill.active,
+.home-chap-tab-btn.active {
+    background: var(--primary) !important;
+    background-image: none !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.lessons-hero-primary-btn:hover,
+.btn-quick-expand-chapters:hover {
+    background: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+}
+
+.section-label,
+.curriculum-badge-tag,
+.hero-badge,
+.brand-badge {
+    background: var(--primary-light) !important;
+    color: var(--primary) !important;
+    border-color: rgba(91, 78, 230, 0.2) !important;
+}
+
+.home-hero .hero-badge,
+.lessons-hero-upgraded .hero-badge,
+.profile-hero .hero-badge {
+    background: rgba(91, 78, 230, 0.25) !important;
+    color: #e0e7ff !important;
+    border-color: rgba(165, 180, 252, 0.3) !important;
+}
+
+.profile-stat-card {
+    border-top-color: var(--primary) !important;
+}
+
+.profile-stat-card strong {
+    color: var(--primary) !important;
+}
+
+.progress-fill,
+.progress-bar-fill,
+.p-chapter-bar-fill {
+    background: var(--primary) !important;
+    background-image: none !important;
+}
+
+a:hover,
+.nav-link.active {
+    color: var(--primary);
 }
 
 
