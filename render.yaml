@@ -1,9 +1,10 @@
 services:
   - type: web
     name: codelearn-cpp
-    env: docker
+    runtime: docker
     plan: free
     dockerfilePath: Dockerfile
+    healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: PORT

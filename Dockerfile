@@ -26,4 +26,4 @@ ENV PORT=5000 \
 EXPOSE 5000
 
 # Khởi chạy máy chủ Backend Web Động
-CMD ["python", "run_server.py"]
+CMD ["python", "-u", "backend/server.py"]
