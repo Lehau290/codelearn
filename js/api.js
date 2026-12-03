@@ -8,13 +8,46 @@
 (function () {
     "use strict";
 
-    // Tự động nhận diện API URL & Môi trường chạy:
-    const isHttps = typeof window !== "undefined" && window.location.protocol === "https:";
-    const isLocalhost = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
-    const isDirectBackend = typeof window !== "undefined" && ["5000", "5001", "5002"].includes(window.location.port);
-    const isStaticHosted = isHttps && !isLocalhost; // Ví dụ: GitHub Pages (lehau290.github.io)
+    // Tự động nhận diện API URL & Môi trường chạy (Localhost + Link trực tuyến):
+    const hasWindow = typeof window !== "undefined";
+    const isHttps = hasWindow && window.location.protocol === "https:";
+    const isFile = hasWindow && window.location.protocol === "file:";
+    const hostname = hasWindow ? window.location.hostname : "";
+    const isLocalhost = hostname === "localhost" || hostname === "127.0.0.1";
+    const isDirectBackend = hasWindow && ["5000", "5001", "5002"].includes(window.location.port);
+    const isGitHubPages = hostname.endsWith("github.io");
+    const isStaticHosted = isGitHubPages;
 
-    let API_BASE_URL = isDirectBackend ? "/api" : "http://localhost:5000/api";
+    const CUSTOM_API_KEY = "codelearn_api_url";
+    const SYNC_QUEUE_KEY = "codelearn_sync_queue";
+
+    // Hỗ trợ truyền ?api=https://... trên URL để gắn link backend trực tuyến
+    if (hasWindow && window.location.search) {
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramApi = urlParams.get("api");
+            if (paramApi) {
+                const cleanUrl = paramApi.replace(/\/+$/, "");
+                localStorage.setItem(CUSTOM_API_KEY, cleanUrl.endsWith("/api") ? cleanUrl : `${cleanUrl}/api`);
+            }
+        } catch (_) {}
+    }
+
+    function resolveInitialBaseUrl() {
+        const customUrl = (hasWindow && window.CODELEARN_API_URL) || localStorage.getItem(CUSTOM_API_KEY) || "";
+        if (customUrl) {
+            const clean = customUrl.replace(/\/+$/, "");
+            return clean.endsWith("/api") ? clean : `${clean}/api`;
+        }
+        if (isDirectBackend) return "/api";
+        if (hasWindow && !isFile && !isLocalhost && !isGitHubPages) {
+            // Link trực tuyến (Render, Railway, Ngrok, Cloudflare Tunnel, VPS...)
+            return `${window.location.origin}/api`;
+        }
+        return "http://localhost:5000/api";
+    }
+
+    let API_BASE_URL = resolveInitialBaseUrl();
 
     const TOKEN_KEY = "cpp_backend_token";
 
@@ -33,10 +66,75 @@
         }
     }
 
+    function setBaseUrl(url) {
+        if (!url) {
+            localStorage.removeItem(CUSTOM_API_KEY);
+        } else {
+            const clean = String(url).trim().replace(/\/+$/, "");
+            localStorage.setItem(CUSTOM_API_KEY, clean.endsWith("/api") ? clean : `${clean}/api`);
+        }
+        API_BASE_URL = resolveInitialBaseUrl();
+        _backendAvailable = null;
+        _lastHealthCheck = 0;
+        return API_BASE_URL;
+    }
+
+    function enqueueSync(endpoint, method, bodyObj) {
+        try {
+            const queue = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]");
+            // Gộp các bản ghi trùng endpoint + lessonId để giữ bản mới nhất
+            const filtered = queue.filter(item => {
+                if (item.endpoint === "/progress" && endpoint === "/progress") {
+                    return item.body?.lessonId !== bodyObj?.lessonId;
+                }
+                if (item.endpoint === "/user/profile" && endpoint === "/user/profile") {
+                    return false;
+                }
+                return true;
+            });
+            filtered.push({
+                endpoint,
+                method,
+                body: bodyObj,
+                queuedAt: new Date().toISOString()
+            });
+            localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(filtered));
+        } catch (_) {}
+    }
+
+    async function flushSyncQueue() {
+        if (!getToken()) return 0;
+        let queue = [];
+        try {
+            queue = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]");
+        } catch (_) {
+            return 0;
+        }
+        if (!Array.isArray(queue) || queue.length === 0) return 0;
+
+        const remaining = [];
+        let synced = 0;
+        for (const item of queue) {
+            try {
+                await request(item.endpoint, {
+                    method: item.method || "POST",
+                    body: JSON.stringify(item.body || {})
+                });
+                synced++;
+            } catch (e) {
+                remaining.push(item);
+            }
+        }
+        try {
+            localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(remaining));
+        } catch (_) {}
+        return synced;
+    }
+
     async function checkHealth() {
-        if (isStaticHosted) {
-            // Trên GitHub Pages (HTTPS), trình duyệt chặn HTTP request tới localhost (Mixed Content).
-            // Tự động chuyển sang chế độ Offline-First mượt mà không ném lỗi ra console.
+        const customUrl = localStorage.getItem(CUSTOM_API_KEY);
+        if (isGitHubPages && !customUrl) {
+            // Trên GitHub Pages (HTTPS) không có link backend trực tuyến -> Offline-First
             _backendAvailable = false;
             return false;
         }
@@ -62,6 +160,8 @@
                     API_BASE_URL = base;
                     _backendAvailable = true;
                     _lastHealthCheck = now;
+                    // Tự động đồng bộ dữ liệu offline đang chờ vào CSDL ngay khi kết nối lại
+                    flushSyncQueue().catch(() => {});
                     return true;
                 }
             } catch (e) {
@@ -72,6 +172,17 @@
         _backendAvailable = false;
         _lastHealthCheck = now;
         return false;
+    }
+
+    if (hasWindow) {
+        window.addEventListener("online", () => {
+            _backendAvailable = null;
+            checkHealth();
+        });
+        // Tự động kiểm tra & đồng bộ hàng đợi khi tải trang
+        setTimeout(() => {
+            checkHealth().catch(() => {});
+        }, 600);
     }
 
     async function request(endpoint, options = {}) {
@@ -110,7 +221,9 @@
         isStaticHosted,
         getToken,
         setToken,
+        setBaseUrl,
         checkHealth,
+        flushSyncQueue,
 
         // -----------------------------------------------------
         // Authentication
@@ -244,10 +357,16 @@
             },
 
             async save(lessonId, code, status = "in_progress", score = 0) {
-                return request("/progress", {
-                    method: "POST",
-                    body: JSON.stringify({ lessonId, code, status, score })
-                });
+                const payload = { lessonId, code, status, score };
+                try {
+                    return await request("/progress", {
+                        method: "POST",
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    enqueueSync("/progress", "POST", payload);
+                    return { offlineQueued: true, message: "Đã lưu cục bộ, sẽ tự động đồng bộ vào CSDL khi máy chủ hoạt động." };
+                }
             },
 
             async reset() {
@@ -266,10 +385,15 @@
             },
 
             async updateProfile(profileData) {
-                return request("/user/profile", {
-                    method: "PUT",
-                    body: JSON.stringify(profileData)
-                });
+                try {
+                    return await request("/user/profile", {
+                        method: "PUT",
+                        body: JSON.stringify(profileData)
+                    });
+                } catch (err) {
+                    enqueueSync("/user/profile", "PUT", profileData);
+                    return { offlineQueued: true, message: "Đã lưu hồ sơ cục bộ, sẽ tự động đồng bộ vào CSDL." };
+                }
             },
 
             async changePassword(oldPassword, newPassword) {

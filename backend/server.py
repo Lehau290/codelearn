@@ -26,7 +26,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from backend.database import get_connection, init_db, hash_password, verify_password
+from backend.database import get_connection, init_db, checkpoint_db, hash_password, verify_password
 from backend.auth import (
     get_user_from_token,
     register_user,
@@ -36,6 +36,8 @@ from backend.auth import (
 from backend.compiler import compile_and_run, evaluate_exercise, get_compiler_version, get_ai_mentor_reply, normalize_text
 import time
 import threading
+import atexit
+import signal
 
 PORT = int(os.environ.get("PORT", 5000))
 MAX_BODY_BYTES = 10 * 1024 * 1024  # 10 MB maximum request payload
@@ -2632,10 +2634,38 @@ def run_server(port=PORT):
     print("=" * 60, flush=True)
     print("Nhan Ctrl + C de dung may chu.\n", flush=True)
 
+    # Auto-checkpoint SQLite WAL to main database.db periodically and on shutdown
+    atexit.register(checkpoint_db)
+
+    def _handle_sig(signum, frame):
+        checkpoint_db()
+        if httpd:
+            try:
+                httpd.server_close()
+            except Exception:
+                pass
+        sys.exit(0)
+
+    try:
+        signal.signal(signal.SIGINT, _handle_sig)
+        signal.signal(signal.SIGTERM, _handle_sig)
+    except Exception:
+        pass
+
+    def _periodic_db_checkpoint():
+        while True:
+            time.sleep(25)
+            checkpoint_db()
+
+    ckpt_thread = threading.Thread(target=_periodic_db_checkpoint, daemon=True)
+    ckpt_thread.start()
+
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
         print("\n>> May chu da dung an toan.", flush=True)
+    finally:
+        checkpoint_db()
         httpd.server_close()
 
 if __name__ == "__main__":

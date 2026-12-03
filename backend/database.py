@@ -31,6 +31,16 @@ def get_connection():
     conn.execute("PRAGMA synchronous = NORMAL")
     return conn
 
+def checkpoint_db():
+    """Flushes SQLite WAL journal into the main database.db file safely."""
+    try:
+        conn = sqlite3.connect(DB_PATH, timeout=5.0)
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        conn.commit()
+        conn.close()
+    except Exception:
+        pass
+
 def hash_password(password: str) -> str:
     """Secure SHA-256 hash with salt for local backend."""
     salt = "codelearn_cpp_salt_2026"
