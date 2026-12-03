@@ -383,7 +383,7 @@ function initLessonExercises(lesson) {
     } else if (window.CppExercisesData && window.CppExercisesData[lesson.id]) {
         currentLessonExercises = window.CppExercisesData[lesson.id];
     } else {
-        const starter = lesson.starterCode || `#include <iostream>\nusing namespace std;\n\nint main() {\n    // Viết code của bạn ở đây\n\n    return 0;\n}`;
+        const starter = "";
         currentLessonExercises = [
             {
                 id: "ex-1",
@@ -561,11 +561,12 @@ function switchExercise(index, user, lesson) {
         outputElem.textContent = "Chưa có kết quả.";
     }
 
-    // Nạp code của bài tập này
+    // Nạp code của bài tập này (mặc định để trống cho học viên tự code)
     if (editor) {
         const savedExCode = localStorage.getItem(getExerciseStorageKey(user.id, lesson.id, index));
         const legacyCode = index === 0 ? CppStorage.getLessonCode(user.id, lesson.id) : null;
-        editor.value = savedExCode || legacyCode || ex.starterCode || "";
+        const candidateCode = savedExCode || legacyCode || "";
+        editor.value = candidateCode;
     }
 
     // Kiểm tra và hiển thị kết quả AI feedback đã lưu (nếu có)
@@ -739,7 +740,7 @@ function setupCodeEditor(
                 `Bạn có chắc muốn đặt lại code về trạng thái ban đầu của Bài tập ${activeExerciseIndex + 1} không?`
             );
             if (confirmed) {
-                editor.value = (ex && ex.starterCode) || lesson.starterCode || "";
+                editor.value = "";
                 updateLineNumbers();
                 const codeKey = getExerciseStorageKey(user.id, lesson.id, activeExerciseIndex);
                 localStorage.setItem(codeKey, editor.value);
