@@ -138,7 +138,7 @@
              HERO
         ====================================== -->
 
-        <section class="home-hero home-hero-upgraded">
+        <section id="trang-chu" class="home-hero home-hero-upgraded">
 
             <!-- Floating Aurora Orbs & Syntax Badges -->
             <div class="home-aurora-orb h-orb-1" aria-hidden="true"></div>
@@ -1061,6 +1061,16 @@
     <script src="js/layout.js"></script>
     <script src="js/home.js"></script>
     <script src="js/ai-mentor.js"></script>
+    <script>
+        (function() {
+            if (window.location && window.location.protocol.indexOf("http") === 0) {
+                var p = window.location.pathname;
+                if ((p === "/" || p === "/home.html") && (!window.location.hash || p === "/home.html")) {
+                    window.history.replaceState(null, "", "/#trang-chu");
+                }
+            }
+        })();
+    </script>
 
 </body>
 </html>
