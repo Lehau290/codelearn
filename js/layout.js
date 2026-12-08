@@ -632,7 +632,39 @@ function setupCodeCopyButtons() {
     });
 }
 
+// ============================================================
+// ĐỊNH DẠNG ĐƯỜNG DẪN HASH GỌN ĐẸP (/#trang-chu, /#bai-hoc, ...)
+// ============================================================
+
+function applyCleanHashUrl() {
+    try {
+        if (!window.location || window.location.protocol.indexOf("http") !== 0) return;
+        const pageMap = {
+            "": "#trang-chu",
+            "/": "#trang-chu",
+            "/index.html": "#trang-chu",
+            "/home.html": "#trang-chu",
+            "/lessons.html": "#bai-hoc",
+            "/lesson-detail.html": "#chi-tiet-bai-hoc",
+            "/profile.html": "#ho-so",
+            "/admin.html": "#quan-tri",
+            "/login.html": "#dang-nhap",
+            "/register.html": "#dang-ky",
+            "/settings.html": "#cai-dat"
+        };
+        const path = window.location.pathname || "/";
+        const hashTarget = pageMap[path];
+        if (!hashTarget) return;
+        const search = window.location.search || "";
+        const targetUrl = "/" + hashTarget + search;
+        if (window.location.pathname + window.location.hash !== targetUrl) {
+            window.history.replaceState(null, "", targetUrl);
+        }
+    } catch (e) {}
+}
+
 // Khởi chạy khi DOM sẵn sàng
 document.addEventListener("DOMContentLoaded", () => {
     setupCodeCopyButtons();
+    setTimeout(applyCleanHashUrl, 0);
 });

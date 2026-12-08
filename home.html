@@ -27,6 +27,27 @@
             }
         })();
     </script>
+    <script>
+        (function() {
+            var h = window.location.hash || "";
+            if (!h || h === "#trang-chu") return;
+            var routes = {
+                "#bai-hoc": "lessons.html",
+                "#chi-tiet-bai-hoc": "lesson-detail.html",
+                "#ho-so": "profile.html",
+                "#quan-tri": "admin.html",
+                "#dang-nhap": "login.html",
+                "#dang-ky": "register.html",
+                "#cai-dat": "settings.html"
+            };
+            var qIdx = h.indexOf("?");
+            var key = qIdx >= 0 ? h.slice(0, qIdx) : h;
+            var query = qIdx >= 0 ? h.slice(qIdx) : "";
+            if (routes[key]) {
+                window.location.replace(routes[key] + query);
+            }
+        })();
+    </script>
 </head>
 
 <body>
@@ -1061,16 +1082,6 @@
     <script src="js/layout.js"></script>
     <script src="js/home.js"></script>
     <script src="js/ai-mentor.js"></script>
-    <script>
-        (function() {
-            if (window.location && window.location.protocol.indexOf("http") === 0) {
-                var p = window.location.pathname;
-                if ((p === "/" || p === "/home.html") && (!window.location.hash || p === "/home.html")) {
-                    window.history.replaceState(null, "", "/#trang-chu");
-                }
-            }
-        })();
-    </script>
 
 </body>
 </html>
